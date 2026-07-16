@@ -1,80 +1,85 @@
-import type { FenceCollection, FenceFeature, TempFeature } from "@/types";
+import type { EditableFeature } from "@/types";
 
-interface ImportPreview {
+interface ImportResult {
   ok: boolean;
   count: number;
-  features: TempFeature[];
+  features: EditableFeature[];
   error?: string;
 }
 
 let counter = 0;
-function nextId(prefix = "temp") {
+function nextId(prefix = "import") {
   counter += 1;
   return `${prefix}-${Date.now()}-${counter}`;
 }
 
-export function validateGeoJsonImport(text: string): ImportPreview {
+export function validateGeoJsonImport(text: string): ImportResult {
   try {
     const raw = JSON.parse(text);
-    if (!raw || typeof raw !== "object") return { ok: false, count: 0, features: [], error: "Ikke gyldig JSON-objekt." };
+    if (!raw || typeof raw !== "object") {
+      return { ok: false, count: 0, features: [], error: "Ikke gyldig JSON-objekt." };
+    }
 
-    const features: TempFeature[] = [];
-    const list = raw.type === "FeatureCollection" ? raw.features : raw.type === "Feature" ? [raw] : null;
-    if (!Array.isArray(list)) return { ok: false, count: 0, features: [], error: "Forventet FeatureCollection eller Feature." };
+    const list =
+      raw.type === "FeatureCollection"
+        ? raw.features
+        : raw.type === "Feature"
+          ? [raw]
+          : null;
+    if (!Array.isArray(list)) {
+      return { ok: false, count: 0, features: [], error: "Forventet FeatureCollection eller Feature." };
+    }
 
+    const features: EditableFeature[] = [];
     for (const f of list) {
       const g = f?.geometry;
       if (!g) continue;
-      const props = f.properties ?? {};
+      const props = { ...(f.properties ?? {}) };
+
       if (g.type === "LineString" && Array.isArray(g.coordinates) && g.coordinates.length >= 2) {
         features.push({
           type: "Feature",
-          id: nextId("import-line"),
+          id: typeof f.id === "string" ? f.id : nextId("line"),
           geometry: { type: "LineString", coordinates: g.coordinates as [number, number][] },
-          properties: {
-            kind: "line",
-            name: props.name ?? "Importert linje",
-            relatedProperty: props.relatedProperty ?? props.responsibleProperty,
-            fenceType: props.fenceType,
-            heightCm: typeof props.heightCm === "number" ? props.heightCm : undefined,
-            lighting: typeof props.lighting === "boolean" ? props.lighting : undefined,
-            note: props.note ?? props.description ?? "",
-            createdAt: new Date().toISOString(),
-          },
+          properties: props,
         });
       } else if (g.type === "Point" && Array.isArray(g.coordinates) && g.coordinates.length === 2) {
         features.push({
           type: "Feature",
-          id: nextId("import-point"),
+          id: typeof f.id === "string" ? f.id : nextId("point"),
           geometry: { type: "Point", coordinates: g.coordinates as [number, number] },
-          properties: { kind: "point", name: props.name ?? props.title ?? "Importert punkt", note: props.note ?? props.text ?? "", createdAt: new Date().toISOString() },
+          properties: props,
         });
       }
     }
 
-    if (features.length === 0) return { ok: false, count: 0, features: [], error: "Ingen støttet geometri funnet (LineString/Point)." };
+    if (features.length === 0) {
+      return { ok: false, count: 0, features: [], error: "Ingen støttet geometri funnet (LineString/Point)." };
+    }
     return { ok: true, count: features.length, features };
   } catch (e) {
     return { ok: false, count: 0, features: [], error: (e as Error).message };
   }
 }
 
-export function toFeatureCollection(features: unknown[]) {
-  return { type: "FeatureCollection", features };
-}
-
-/** Export temp features with fence-compatible property aliases for round-trip editing. */
-export function tempFeaturesToExport(features: TempFeature[]) {
+export function featuresToExport(features: EditableFeature[]) {
   return {
     type: "FeatureCollection",
-    features: features.map((f) => ({
-      ...f,
-      properties: {
-        ...f.properties,
-        responsibleProperty: f.properties.relatedProperty,
-      },
+    features: features.map(({ type, id, geometry, properties }) => ({
+      type,
+      id,
+      geometry,
+      properties: stripInternalProps(properties),
     })),
   };
+}
+
+function stripInternalProps(props: Record<string, unknown>) {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(props)) {
+    if (!k.startsWith("_")) out[k] = v;
+  }
+  return out;
 }
 
 export function downloadGeoJson(filename: string, data: unknown) {
@@ -91,29 +96,4 @@ export function downloadGeoJson(filename: string, data: unknown) {
 
 export function todayIsoDate() {
   return new Date().toISOString().slice(0, 10);
-}
-
-export function fenceToTempFeature(fence: FenceFeature): TempFeature {
-  return {
-    type: "Feature",
-    id: `copy-${fence.id}-${Date.now()}`,
-    geometry: {
-      type: "LineString",
-      coordinates: fence.geometry.coordinates.map((c) => [...c] as [number, number]),
-    },
-    properties: {
-      kind: "line",
-      name: fence.properties.name || `Segment ${fence.properties.segmentNumber}`,
-      relatedProperty: fence.properties.responsibleProperty,
-      fenceType: fence.properties.fenceType,
-      heightCm: fence.properties.heightCm,
-      lighting: fence.properties.lighting,
-      note: fence.properties.description,
-      createdAt: new Date().toISOString(),
-    },
-  };
-}
-
-export function fencesToTempFeatures(fences: FenceCollection): TempFeature[] {
-  return fences.features.map((f) => fenceToTempFeature(f));
 }
