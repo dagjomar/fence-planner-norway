@@ -1,0 +1,16 @@
+{
+  "name": "Hvit vinyl-stakittgjerde (PVC)",
+  "supplier": "Eksempel Gjerdeleverandør AS",
+  "productUrl": "https://example.com/produkt/vinyl-stakitt",
+  "imageUrl": "",
+  "material": "Vinyl / PVC – vedlikeholdsfritt",
+  "color": "Hvit",
+  "nominalHeightCm": 100,
+  "panelWidthCm": 240,
+  "postSpacingCm": 240,
+  "mountingMethod": "Bakkemontert med nedgravd stolpe eller platefundament",
+  "postLightsAvailable": true,
+  "priceNotes": "Pris innhentes fra leverandør – ikke oppgitt her.",
+  "priceObtainedDate": null,
+  "generalComments": "Foreløpig produktvalg. Byttes ved å redigere public/data/products.json."
+}
