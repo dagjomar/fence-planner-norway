@@ -86,21 +86,17 @@ export interface ProductInfo {
   generalComments: string;
 }
 
-export interface TempFeature {
+/** Unified editable GeoJSON feature (fence line or annotation point). */
+export interface EditableFeature {
   type: "Feature";
   id: string;
   geometry:
     | { type: "LineString"; coordinates: [number, number][] }
     | { type: "Point"; coordinates: [number, number] };
-  properties: {
-    kind: "line" | "point";
-    name?: string;
-    scenario?: string;
-    relatedProperty?: string;
-    fenceType?: string;
-    heightCm?: number;
-    lighting?: boolean;
-    note?: string;
-    createdAt: string;
-  };
+  properties: Record<string, unknown>;
+}
+
+export interface EditableCollection {
+  type: "FeatureCollection";
+  features: EditableFeature[];
 }

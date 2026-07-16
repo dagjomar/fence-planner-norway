@@ -1,21 +1,20 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { useStaticJson } from "@/hooks/useStaticJson";
-import { useTempLayer } from "@/hooks/useTempLayer";
+import { useEditableFeatures } from "@/hooks/useEditableFeatures";
 import type {
   AnnotationCollection,
   FenceCollection,
-  FenceFeature,
   ProductInfo,
   ProjectConfig,
-  TempFeature,
 } from "@/types";
 import type { BasemapId } from "@/lib/mapConfig";
-import { BasemapSwitcher, LayerControls, Legend } from "@/components/map/MapControls";
+import { BasemapSwitcher } from "@/components/map/MapControls";
+import { FeatureListPanel } from "@/components/editing/FeatureListPanel";
+import { FeatureEditorPanel } from "@/components/editing/FeatureEditorPanel";
 import { ProductCard } from "@/components/project/ProductCard";
-import { ProjectSummary, SegmentTable } from "@/components/project/ProjectPanels";
-import { DrawingToolbar } from "@/components/drawing/DrawingToolbar";
-import { downloadGeoJson, fenceToTempFeature, fencesToTempFeatures, todayIsoDate, toFeatureCollection } from "@/lib/geojson";
+import { createLineFeature, createPointFeature } from "@/lib/featureHelpers";
+import { downloadGeoJson, featuresToExport, todayIsoDate } from "@/lib/geojson";
 
 const ProjectMap = lazy(() => import("@/components/map/ProjectMap"));
 
@@ -31,131 +30,72 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const DEFAULT_LAYERS = { fences: true, annotations: true, temp: true };
-
 function Home() {
   const project = useStaticJson<ProjectConfig>(withBase("/data/project.json"));
   const fences = useStaticJson<FenceCollection>(withBase("/data/fence-segments.geojson"));
   const annotations = useStaticJson<AnnotationCollection>(withBase("/data/annotations.geojson"));
   const product = useStaticJson<ProductInfo>(withBase("/data/products.json"));
 
+  const editable = useEditableFeatures(fences.data, annotations.data);
+
   const [basemap, setBasemap] = useState<BasemapId>("standard");
-  const [visibleLayers, setVisibleLayers] = useState<Record<string, boolean>>(DEFAULT_LAYERS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
-  const [drawActive, setDrawActive] = useState(false);
   const [drawTool, setDrawTool] = useState<"line" | "point" | null>(null);
   const [snap, setSnap] = useState(true);
-  const [selectedTempId, setSelectedTempId] = useState<string | null>(null);
-  const temp = useTempLayer();
 
-  // URL state (hash-based to avoid TanStack router config)
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.slice(1));
     const b = params.get("b") as BasemapId | null;
     const s = params.get("s");
     if (b && ["standard", "aerial", "print"].includes(b)) setBasemap(b);
     if (s) setSelectedId(s);
-    const l = params.get("l");
-    if (l) {
-      const keys = l.split(",");
-      setVisibleLayers({
-        fences: keys.includes("f"),
-        annotations: keys.includes("a"),
-        temp: keys.includes("t"),
-      });
-    }
   }, []);
 
-  const onViewChange = useCallback(() => {
-    // Center/zoom sync omitted from URL to keep it short; extendable.
-  }, []);
+  const onViewChange = useCallback(() => {}, []);
+
   useEffect(() => {
-    const l = [
-      visibleLayers.fences && "f",
-      visibleLayers.annotations && "a",
-      visibleLayers.temp && "t",
-    ].filter(Boolean).join(",");
     const params = new URLSearchParams();
     params.set("b", basemap);
     if (selectedId) params.set("s", selectedId);
-    params.set("l", l);
     history.replaceState(null, "", `#${params.toString()}`);
-  }, [basemap, selectedId, visibleLayers]);
+  }, [basemap, selectedId]);
 
-  const loading = !project.data || !fences.data || !annotations.data || !product.data;
+  const loading = !project.data || !fences.data || !annotations.data || !product.data || !editable.initialized;
   const anyError = project.error || fences.error || annotations.error || product.error;
 
   const drawing = useMemo(
     () => ({
-      active: drawActive,
-      tool: drawActive ? drawTool : null,
+      tool: drawTool,
       snap,
       onFinishLine: (coords: [number, number][]) => {
-        const f: TempFeature = {
-          type: "Feature",
-          id: `temp-${Date.now()}`,
-          geometry: { type: "LineString", coordinates: coords },
-          properties: { kind: "line", name: "Skisse", createdAt: new Date().toISOString() },
-        };
-        temp.add(f);
+        const f = createLineFeature(coords);
+        editable.add(f);
+        setSelectedId(f.id);
+        setDrawTool(null);
       },
       onAddPoint: (c: [number, number]) => {
-        const id = `temp-${Date.now()}`;
-        const f: TempFeature = {
-          type: "Feature",
-          id,
-          geometry: { type: "Point", coordinates: c },
-          properties: { kind: "point", name: "Punktnotat", createdAt: new Date().toISOString() },
-        };
-        temp.add(f);
-        setSelectedTempId(id);
+        const f = createPointFeature(c);
+        editable.add(f);
+        setSelectedId(f.id);
         setDrawTool(null);
       },
     }),
-    [drawActive, drawTool, snap, temp],
+    [drawTool, snap, editable],
   );
 
-  function activateSketch() {
-    setDrawActive(true);
-    setDrawTool("line");
-    setVisibleLayers((prev) => ({ ...prev, temp: true }));
-  }
+  const selectedFeature = selectedId
+    ? editable.features.find((f) => f.id === selectedId)
+    : undefined;
 
-  function copyFenceToSketch(fence: FenceFeature) {
-    activateSketch();
-    temp.add(fenceToTempFeature(fence));
-    setSelectedTempId(null);
-    setSelectedId(null);
-  }
-
-  function copyAllFencesToSketch() {
-    if (!fences.data) return;
-    activateSketch();
-    temp.importMany(fencesToTempFeatures(fences.data));
-    setSelectedTempId(null);
-    setSelectedId(null);
-  }
-
-  function exportComplete() {
-    if (!fences.data) return;
-    downloadGeoJson(`gjerdeplan-komplett-${todayIsoDate()}.geojson`, {
-      type: "FeatureCollection",
-      features: [
-        ...fences.data.features,
-        ...(annotations.data?.features ?? []),
-        ...temp.features,
-      ],
-    });
+  function exportState() {
+    downloadGeoJson(`gjerdeplan-${todayIsoDate()}.geojson`, featuresToExport(editable.features));
   }
 
   function resetView() {
     setBasemap("standard");
-    setVisibleLayers(DEFAULT_LAYERS);
     setSelectedId(null);
-    setDrawActive(false);
     setDrawTool(null);
-    setSelectedTempId(null);
   }
 
   if (anyError) {
@@ -184,7 +124,7 @@ function Home() {
       <Header
         project={project.data}
         onPrint={() => window.print()}
-        onExport={exportComplete}
+        onExport={exportState}
         onReset={resetView}
         onTogglePanel={() => setPanelOpen((v) => !v)}
         panelOpen={panelOpen}
@@ -196,18 +136,12 @@ function Home() {
             <Suspense fallback={<div className="flex h-full items-center justify-center text-slate-500">Laster kart …</div>}>
               <ProjectMap
                 project={project.data}
-                fences={fences.data}
-                annotations={annotations.data}
+                features={editable.features}
                 basemap={basemap}
-                visibleLayers={visibleLayers}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
                 onViewChange={onViewChange}
-                tempFeatures={temp.features}
-                selectedTempId={selectedTempId}
-                onSelectTemp={setSelectedTempId}
-                onUpdateTempGeometry={temp.updateGeometry}
-                onCopyToSketch={copyFenceToSketch}
+                onUpdateGeometry={editable.updateGeometry}
                 drawing={drawing}
               />
             </Suspense>
@@ -218,54 +152,43 @@ function Home() {
               <BasemapSwitcher value={basemap} onChange={setBasemap} />
             </div>
             <div className="pointer-events-auto w-56">
-              <LayerControls
-                layers={visibleLayers}
-                onChange={(id, v) => setVisibleLayers((prev) => ({ ...prev, [id]: v }))}
+              <FeatureListPanel
+                features={editable.features}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                onRemove={(id) => {
+                  editable.remove(id);
+                  if (selectedId === id) setSelectedId(null);
+                }}
               />
-            </div>
-            <div className="pointer-events-auto w-56">
-              <Legend />
             </div>
           </div>
         </main>
 
         {panelOpen && (
           <aside className="no-print flex w-[380px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-slate-200 bg-slate-50 p-4 lg:w-[420px]">
-            <ProjectSummary fences={fences.data} />
-            <SegmentTable fences={fences.data} onSelect={setSelectedId} selectedId={selectedId} />
-            <DrawingToolbar
-              active={drawActive}
+            <FeatureEditorPanel
               tool={drawTool}
               snap={snap}
-              canUndo={temp.canUndo}
-              canRedo={temp.canRedo}
-              features={temp.features}
-              selectedTempId={selectedTempId}
-              onToggle={() => {
-                setDrawActive((v) => {
-                  const next = !v;
-                  if (!next) {
-                    setDrawTool(null);
-                    setSelectedTempId(null);
-                  } else setDrawTool("line");
-                  return next;
-                });
-              }}
+              canUndo={editable.canUndo}
+              canRedo={editable.canRedo}
+              selectedFeature={selectedFeature}
+              features={editable.features}
               onTool={setDrawTool}
               onSnap={setSnap}
-              onUndo={temp.undo}
-              onRedo={temp.redo}
-              onClear={temp.clear}
-              onRemove={(id) => {
-                temp.remove(id);
-                if (selectedTempId === id) setSelectedTempId(null);
+              onUndo={editable.undo}
+              onRedo={editable.redo}
+              onUpdate={editable.updateProperties}
+              onDeselect={() => setSelectedId(null)}
+              onExport={exportState}
+              onImport={(fs) => {
+                editable.replaceAll(fs);
+                setSelectedId(null);
               }}
-              onSelectTemp={setSelectedTempId}
-              onUpdate={temp.update}
-              onPersist={temp.persist}
-              onImport={temp.importMany}
-              onCopyAllFences={copyAllFencesToSketch}
-              onActivateSketch={activateSketch}
+              onResetToStatic={() => {
+                editable.resetToStatic();
+                setSelectedId(null);
+              }}
             />
             <ProductCard product={product.data} />
             <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">
@@ -315,6 +238,7 @@ function Header({
     </header>
   );
 }
+
 function HeaderBtn({ children, onClick, ariaLabel }: { children: React.ReactNode; onClick: () => void; ariaLabel?: string }) {
   return (
     <button
@@ -327,7 +251,6 @@ function HeaderBtn({ children, onClick, ariaLabel }: { children: React.ReactNode
   );
 }
 
-// Prefix static /data paths with Vite base so GitHub Pages sub-paths work.
 function withBase(path: string) {
   const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
   return `${base}${path}`;
