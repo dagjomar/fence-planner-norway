@@ -424,7 +424,7 @@ export default function ProjectMap(props: Props) {
 
   return (
     <div className="relative h-full w-full">
-      <div ref={containerRef} className="absolute inset-0" />
+      <div ref={containerRef} className="h-full w-full" />
       {drawing.active && (
         <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-rose-600 px-4 py-1.5 text-sm font-medium text-white shadow-lg">
           Skisselag aktivt · dobbelklikk for å avslutte linje

@@ -168,7 +168,7 @@ function Home() {
       />
 
       <div className="flex min-h-0 flex-1">
-        <main className="relative min-w-0 flex-1">
+        <main className="relative min-h-0 min-w-0 flex-1">
           <ClientOnly fallback={<div className="flex h-full items-center justify-center text-slate-500">Laster kart …</div>}>
             <Suspense fallback={<div className="flex h-full items-center justify-center text-slate-500">Laster kart …</div>}>
               <ProjectMap
