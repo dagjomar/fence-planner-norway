@@ -55,6 +55,11 @@ export function useTempLayer() {
       ),
     [commit, state.present],
   );
+  const updateGeometry = useCallback(
+    (id: string, geometry: TempFeature["geometry"]) =>
+      commit(state.present.map((f) => (f.id === id ? { ...f, geometry } : f))),
+    [commit, state.present],
+  );
   const remove = useCallback((id: string) => commit(state.present.filter((f) => f.id !== id)), [commit, state.present]);
   const clear = useCallback(() => commit([]), [commit]);
   const importMany = useCallback((fs: TempFeature[]) => commit([...state.present, ...fs]), [commit, state.present]);
@@ -82,6 +87,7 @@ export function useTempLayer() {
     canRedo: state.future.length > 0,
     add,
     update,
+    updateGeometry,
     remove,
     clear,
     importMany,

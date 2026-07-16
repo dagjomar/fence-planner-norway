@@ -25,7 +25,6 @@ export function LayerControls({
 }) {
   const items: [string, string][] = [
     ["fences", "Planlagt gjerde"],
-    ["properties", "Eiendomsgrenser"],
     ["annotations", "Notater"],
     ["temp", "Midlertidige skisser"],
   ];

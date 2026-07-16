@@ -5,6 +5,7 @@ import { useTempLayer } from "@/hooks/useTempLayer";
 import type {
   AnnotationCollection,
   FenceCollection,
+  FenceFeature,
   ProductInfo,
   ProjectConfig,
   TempFeature,
@@ -14,7 +15,7 @@ import { BasemapSwitcher, LayerControls, Legend } from "@/components/map/MapCont
 import { ProductCard } from "@/components/project/ProductCard";
 import { ProjectSummary, SegmentTable } from "@/components/project/ProjectPanels";
 import { DrawingToolbar } from "@/components/drawing/DrawingToolbar";
-import { downloadGeoJson, todayIsoDate, toFeatureCollection } from "@/lib/geojson";
+import { downloadGeoJson, fenceToTempFeature, fencesToTempFeatures, todayIsoDate, toFeatureCollection } from "@/lib/geojson";
 
 const ProjectMap = lazy(() => import("@/components/map/ProjectMap"));
 
@@ -30,13 +31,12 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const DEFAULT_LAYERS = { fences: true, properties: true, annotations: true, temp: true };
+const DEFAULT_LAYERS = { fences: true, annotations: true, temp: true };
 
 function Home() {
   const project = useStaticJson<ProjectConfig>(withBase("/data/project.json"));
   const fences = useStaticJson<FenceCollection>(withBase("/data/fence-segments.geojson"));
   const annotations = useStaticJson<AnnotationCollection>(withBase("/data/annotations.geojson"));
-  const properties = useStaticJson<GeoJSON.FeatureCollection>(withBase("/data/property-boundaries.geojson"));
   const product = useStaticJson<ProductInfo>(withBase("/data/products.json"));
 
   const [basemap, setBasemap] = useState<BasemapId>("standard");
@@ -46,6 +46,7 @@ function Home() {
   const [drawActive, setDrawActive] = useState(false);
   const [drawTool, setDrawTool] = useState<"line" | "point" | null>(null);
   const [snap, setSnap] = useState(true);
+  const [selectedTempId, setSelectedTempId] = useState<string | null>(null);
   const temp = useTempLayer();
 
   // URL state (hash-based to avoid TanStack router config)
@@ -60,7 +61,6 @@ function Home() {
       const keys = l.split(",");
       setVisibleLayers({
         fences: keys.includes("f"),
-        properties: keys.includes("p"),
         annotations: keys.includes("a"),
         temp: keys.includes("t"),
       });
@@ -73,7 +73,6 @@ function Home() {
   useEffect(() => {
     const l = [
       visibleLayers.fences && "f",
-      visibleLayers.properties && "p",
       visibleLayers.annotations && "a",
       visibleLayers.temp && "t",
     ].filter(Boolean).join(",");
@@ -84,8 +83,8 @@ function Home() {
     history.replaceState(null, "", `#${params.toString()}`);
   }, [basemap, selectedId, visibleLayers]);
 
-  const loading = !project.data || !fences.data || !annotations.data || !properties.data || !product.data;
-  const anyError = project.error || fences.error || annotations.error || properties.error || product.error;
+  const loading = !project.data || !fences.data || !annotations.data || !product.data;
+  const anyError = project.error || fences.error || annotations.error || product.error;
 
   const drawing = useMemo(
     () => ({
@@ -102,17 +101,41 @@ function Home() {
         temp.add(f);
       },
       onAddPoint: (c: [number, number]) => {
+        const id = `temp-${Date.now()}`;
         const f: TempFeature = {
           type: "Feature",
-          id: `temp-${Date.now()}`,
+          id,
           geometry: { type: "Point", coordinates: c },
-          properties: { kind: "point", name: "Punkt", createdAt: new Date().toISOString() },
+          properties: { kind: "point", name: "Punktnotat", createdAt: new Date().toISOString() },
         };
         temp.add(f);
+        setSelectedTempId(id);
+        setDrawTool(null);
       },
     }),
     [drawActive, drawTool, snap, temp],
   );
+
+  function activateSketch() {
+    setDrawActive(true);
+    setDrawTool("line");
+    setVisibleLayers((prev) => ({ ...prev, temp: true }));
+  }
+
+  function copyFenceToSketch(fence: FenceFeature) {
+    activateSketch();
+    temp.add(fenceToTempFeature(fence));
+    setSelectedTempId(null);
+    setSelectedId(null);
+  }
+
+  function copyAllFencesToSketch() {
+    if (!fences.data) return;
+    activateSketch();
+    temp.importMany(fencesToTempFeatures(fences.data));
+    setSelectedTempId(null);
+    setSelectedId(null);
+  }
 
   function exportComplete() {
     if (!fences.data) return;
@@ -120,7 +143,6 @@ function Home() {
       type: "FeatureCollection",
       features: [
         ...fences.data.features,
-        ...(properties.data?.features ?? []),
         ...(annotations.data?.features ?? []),
         ...temp.features,
       ],
@@ -133,6 +155,7 @@ function Home() {
     setSelectedId(null);
     setDrawActive(false);
     setDrawTool(null);
+    setSelectedTempId(null);
   }
 
   if (anyError) {
@@ -141,14 +164,14 @@ function Home() {
         <div>
           <h1 className="text-lg font-semibold">Kunne ikke laste prosjektdata</h1>
           <p className="mt-2 text-sm text-slate-600">
-            {String(project.error ?? fences.error ?? annotations.error ?? properties.error ?? product.error)}
+            {String(project.error ?? fences.error ?? annotations.error ?? product.error)}
           </p>
         </div>
       </div>
     );
   }
 
-  if (loading || !project.data || !fences.data || !annotations.data || !properties.data || !product.data) {
+  if (loading || !project.data || !fences.data || !annotations.data || !product.data) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-sm text-slate-500">Laster prosjektdata …</div>
@@ -175,13 +198,16 @@ function Home() {
                 project={project.data}
                 fences={fences.data}
                 annotations={annotations.data}
-                properties={properties.data}
                 basemap={basemap}
                 visibleLayers={visibleLayers}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
                 onViewChange={onViewChange}
                 tempFeatures={temp.features}
+                selectedTempId={selectedTempId}
+                onSelectTemp={setSelectedTempId}
+                onUpdateTempGeometry={temp.updateGeometry}
+                onCopyToSketch={copyFenceToSketch}
                 drawing={drawing}
               />
             </Suspense>
@@ -214,11 +240,14 @@ function Home() {
               canUndo={temp.canUndo}
               canRedo={temp.canRedo}
               features={temp.features}
+              selectedTempId={selectedTempId}
               onToggle={() => {
                 setDrawActive((v) => {
                   const next = !v;
-                  if (!next) setDrawTool(null);
-                  else setDrawTool("line");
+                  if (!next) {
+                    setDrawTool(null);
+                    setSelectedTempId(null);
+                  } else setDrawTool("line");
                   return next;
                 });
               }}
@@ -227,9 +256,16 @@ function Home() {
               onUndo={temp.undo}
               onRedo={temp.redo}
               onClear={temp.clear}
-              onRemove={temp.remove}
+              onRemove={(id) => {
+                temp.remove(id);
+                if (selectedTempId === id) setSelectedTempId(null);
+              }}
+              onSelectTemp={setSelectedTempId}
+              onUpdate={temp.update}
               onPersist={temp.persist}
               onImport={temp.importMany}
+              onCopyAllFences={copyAllFencesToSketch}
+              onActivateSketch={activateSketch}
             />
             <ProductCard product={product.data} />
             <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">
