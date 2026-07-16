@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# Note: This project uses TanStack Start (SSR-capable) for the Lovable preview.
+# For GitHub Pages we deploy a static export. If the current build target does
+# not emit a pure static site, adapt this workflow to run your Vite SPA build
+# and publish its `dist/` folder. See README.md → "GitHub Pages" for the
+# recommended split configuration.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Build (set BASE_URL to repo path)
+        env:
+          BASE_URL: /${{ github.event.repository.name }}/
+        run: bun run build
+      - name: Copy 404 fallback for SPA routing
+        run: |
+          if [ -f dist/index.html ]; then cp dist/index.html dist/404.html; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

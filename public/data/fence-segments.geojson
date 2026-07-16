@@ -1,0 +1,190 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "Redigeres direkte i GitHub. Én LineString-feature per gjerdesegment. Se README.md.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "gl16-vest-a",
+      "geometry": { "type": "LineString", "coordinates": [[10.3693299,63.3863083],[10.3698872,63.3862035]] },
+      "properties": {
+        "name": "Langs vei – nordside GL16",
+        "segmentNumber": "16 A",
+        "ownerGroup": "GL16",
+        "responsibleProperty": "GL16",
+        "category": "road-side",
+        "status": "proposed",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": false,
+        "lengthOverrideMetres": null,
+        "description": "Foreløpig plassering. Må kvalitetssikres på stedet.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl16-gl18-a",
+      "geometry": { "type": "LineString", "coordinates": [[10.369801,63.3861327],[10.3698796,63.3862008]] },
+      "properties": {
+        "name": "Mellom GL16 og GL18 – kort",
+        "segmentNumber": "16–18 A",
+        "ownerGroup": "GL16/GL18",
+        "responsibleProperty": "Delt",
+        "category": "property-boundary",
+        "status": "proposed",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": false,
+        "lengthOverrideMetres": 27.27,
+        "description": "Foreløpig referanselengde 27,27 m – må verifiseres.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl16-sor-a",
+      "geometry": { "type": "LineString", "coordinates": [[10.3697248,63.3860554],[10.3695777,63.3858689]] },
+      "properties": {
+        "name": "GL16 – sørside",
+        "segmentNumber": "16 B",
+        "ownerGroup": "GL16",
+        "responsibleProperty": "GL16",
+        "category": "property-boundary",
+        "status": "existing",
+        "fenceType": "wood-existing",
+        "installationType": "ground-mounted",
+        "heightCm": 90,
+        "foundationType": "existing",
+        "lighting": false,
+        "lengthOverrideMetres": null,
+        "description": "Eksisterende gjerde – vurderes beholdt.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl16-sor-b",
+      "geometry": { "type": "LineString", "coordinates": [[10.3695663,63.3858728],[10.3694359,63.3858931]] },
+      "properties": {
+        "name": "GL16 – sørvest kort",
+        "segmentNumber": "16 C",
+        "ownerGroup": "GL16",
+        "responsibleProperty": "GL16",
+        "category": "property-boundary",
+        "status": "optional",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": false,
+        "lengthOverrideMetres": null,
+        "description": "Valgfri seksjon.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl18-gl20-a",
+      "geometry": { "type": "LineString", "coordinates": [[10.369881,63.3862082],[10.3700666,63.386376]] },
+      "properties": {
+        "name": "Mellom GL18 og GL20 – syd",
+        "segmentNumber": "18–20 A",
+        "ownerGroup": "GL18/GL20",
+        "responsibleProperty": "Delt",
+        "category": "property-boundary",
+        "status": "proposed",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": false,
+        "lengthOverrideMetres": 28.42,
+        "description": "Foreløpig referanselengde 28,42 m – må verifiseres.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl-nord-langs-vei",
+      "geometry": { "type": "LineString", "coordinates": [[10.3701113,63.3864455],[10.3694928,63.3865691]] },
+      "properties": {
+        "name": "Langs vei – nordside felles",
+        "segmentNumber": "N A",
+        "ownerGroup": "GL16/GL18/GL20",
+        "responsibleProperty": "Delt",
+        "category": "road-side",
+        "status": "proposed",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": true,
+        "lengthOverrideMetres": null,
+        "description": "Med stolpelys hver 4. stolpe.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl20-ost-a",
+      "geometry": { "type": "LineString", "coordinates": [[10.370103,63.3864482],[10.3703918,63.3866669]] },
+      "properties": {
+        "name": "GL20 – østside",
+        "segmentNumber": "20 A",
+        "ownerGroup": "GL20",
+        "responsibleProperty": "GL20",
+        "category": "property-boundary",
+        "status": "proposed",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": false,
+        "lengthOverrideMetres": null,
+        "description": "",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gl20-nord-a",
+      "geometry": { "type": "LineString", "coordinates": [[10.3703879,63.3866722],[10.3701437,63.3867251]] },
+      "properties": {
+        "name": "GL20 – nordside kort",
+        "segmentNumber": "20 B",
+        "ownerGroup": "GL20",
+        "responsibleProperty": "GL20",
+        "category": "property-boundary",
+        "status": "optional",
+        "fenceType": "vinyl-picket",
+        "installationType": "ground-mounted",
+        "heightCm": 100,
+        "foundationType": "to-be-decided",
+        "lighting": false,
+        "lengthOverrideMetres": null,
+        "description": "Valgfri – avklares med nabo.",
+        "supplierComment": "",
+        "dovreComment": "",
+        "includeInQuote": false
+      }
+    }
+  ]
+}

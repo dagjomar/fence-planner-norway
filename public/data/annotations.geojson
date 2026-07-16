@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "note-terreng-1",
+      "geometry": { "type": "Point", "coordinates": [10.3697248, 63.3860554] },
+      "properties": {
+        "title": "Nivåforskjell",
+        "text": "Terrenget faller merkbart mot sør – gjerdet kan måtte deles i vannrette høydenivåer med trappetrinn.",
+        "category": "terrain",
+        "importance": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "note-port-1",
+      "geometry": { "type": "Point", "coordinates": [10.3696000, 63.3862500] },
+      "properties": {
+        "title": "Port mellom GL16 og GL18",
+        "text": "Ønsket port ca. 1,0 m bred for tilgang mellom eiendommene.",
+        "category": "gate",
+        "importance": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "note-fundament-1",
+      "geometry": { "type": "Point", "coordinates": [10.3701113, 63.3864455] },
+      "properties": {
+        "title": "Fundament må avklares",
+        "text": "Nedgravd eller platebasert? Avhenger av grunnforhold langs veien.",
+        "category": "foundation",
+        "importance": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "note-dovre-1",
+      "geometry": { "type": "Point", "coordinates": [10.3700000, 63.3863800] },
+      "properties": {
+        "title": "Dovre – kostnadssammenligning",
+        "text": "Sammenlign leverandørtilbud med Dovres reetableringskost for dette området.",
+        "category": "dovre-municipality",
+        "importance": "medium"
+      }
+    }
+  ]
+}

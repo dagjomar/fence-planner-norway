@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // BASE_URL is set in the GitHub Pages workflow to "/<repo-name>/" so
+    // static assets under /data resolve correctly on subpath deployments.
+    base: process.env.BASE_URL || "/",
+  },
 });
