@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
@@ -21,6 +22,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify GitHub Pages is enabled
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const { data } = await github.rest.repos.getPages({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+              });
+              if (data.build_type !== "workflow") {
+                core.setFailed(
+                  [
+                    "GitHub Pages is enabled, but the source is not set to GitHub Actions.",
+                    "",
+                    `Open: https://github.com/${context.repo.owner}/${context.repo.repo}/settings/pages`,
+                    'Under "Build and deployment", set Source to "GitHub Actions", then re-run this workflow.',
+                  ].join("\n")
+                );
+              }
+            } catch (error) {
+              if (error.status === 404) {
+                core.setFailed(
+                  [
+                    "GitHub Pages is not enabled for this repository.",
+                    "",
+                    `Open: https://github.com/${context.repo.owner}/${context.repo.repo}/settings/pages`,
+                    'Under "Build and deployment", set Source to "GitHub Actions", then re-run this workflow.',
+                    "",
+                    "This is a one-time repository setting. The workflow cannot enable Pages automatically.",
+                  ].join("\n")
+                );
+                return;
+              }
+              throw error;
+            }
+      - uses: actions/configure-pages@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -32,7 +69,7 @@ jobs:
       - name: Copy 404 fallback for SPA routing
         run: |
           if [ -f dist/index.html ]; then cp dist/index.html dist/404.html; fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
@@ -44,4 +81,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
