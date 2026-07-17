@@ -55,7 +55,7 @@ function Home() {
   const [drawTool, setDrawTool] = useState<"line" | "point" | null>(null);
   const [snap, setSnap] = useState(true);
   const [showPropertyBoundaries, setShowPropertyBoundaries] = useState(false);
-  const [extrudeFences, setExtrudeFences] = useState(false);
+  const [extrudeFences, setExtrudeFences] = useState(true);
   const [mapView, setMapView] = useState<MapViewState | null>(null);
 
   const propertyBoundaries = usePropertyBoundaries(
@@ -70,7 +70,7 @@ function Home() {
     if (b && ["standard", "aerial", "print"].includes(b)) setBasemap(b);
     if (s) setSelectedId(s);
     if (params.get("eiendom") === "1") setShowPropertyBoundaries(true);
-    if (params.get("3d") === "1") setExtrudeFences(true);
+    if (params.get("3d") === "0") setExtrudeFences(false);
   }, []);
 
   const onViewChange = useCallback((view: MapViewState) => {
@@ -82,7 +82,7 @@ function Home() {
     params.set("b", basemap);
     if (selectedId) params.set("s", selectedId);
     if (showPropertyBoundaries) params.set("eiendom", "1");
-    if (extrudeFences) params.set("3d", "1");
+    if (!extrudeFences) params.set("3d", "0");
     history.replaceState(null, "", `#${params.toString()}`);
   }, [basemap, selectedId, showPropertyBoundaries, extrudeFences]);
 
