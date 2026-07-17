@@ -2,20 +2,28 @@ import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStaticJson } from "@/hooks/useStaticJson";
 import { useEditableFeatures } from "@/hooks/useEditableFeatures";
-import type {
-  AnnotationCollection,
-  EditableFeature,
-  FenceCollection,
-  ProjectConfig,
-} from "@/types";
+import { usePropertyBoundaries } from "@/hooks/usePropertyBoundaries";
+import type { EditableCollection, EditableFeature, ProjectConfig } from "@/types";
 import type { BasemapId } from "@/lib/mapConfig";
-import { BasemapSwitcher } from "@/components/map/MapControls";
+import { BasemapSwitcher, PropertyBoundariesToggle } from "@/components/map/MapControls";
 import { FeatureListPanel } from "@/components/editing/FeatureListPanel";
 import { FeatureEditorPanel } from "@/components/editing/FeatureEditorPanel";
 import { createLineFeature, createPointFeature } from "@/lib/featureHelpers";
 import { downloadGeoJson, featuresToExport, todayIsoDate, validateGeoJsonImport } from "@/lib/geojson";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const ProjectMap = lazy(() => import("@/components/map/ProjectMap"));
+
+function geoJsonText(features: EditableFeature[]) {
+  return JSON.stringify(featuresToExport(features), null, 2);
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,16 +39,21 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const project = useStaticJson<ProjectConfig>(withBase("/data/project.json"));
-  const fences = useStaticJson<FenceCollection>(withBase("/data/fence-segments.geojson"));
-  const annotations = useStaticJson<AnnotationCollection>(withBase("/data/annotations.geojson"));
+  const features = useStaticJson<EditableCollection>(withBase("/data/fence-segments.geojson"));
 
-  const editable = useEditableFeatures(fences.data, annotations.data);
+  const editable = useEditableFeatures(features.data);
 
-  const [basemap, setBasemap] = useState<BasemapId>("standard");
+  const [basemap, setBasemap] = useState<BasemapId>("print");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
   const [drawTool, setDrawTool] = useState<"line" | "point" | null>(null);
   const [snap, setSnap] = useState(true);
+  const [showPropertyBoundaries, setShowPropertyBoundaries] = useState(false);
+
+  const propertyBoundaries = usePropertyBoundaries(
+    showPropertyBoundaries,
+    project.data?.properties,
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.slice(1));
@@ -48,6 +61,7 @@ function Home() {
     const s = params.get("s");
     if (b && ["standard", "aerial", "print"].includes(b)) setBasemap(b);
     if (s) setSelectedId(s);
+    if (params.get("eiendom") === "1") setShowPropertyBoundaries(true);
   }, []);
 
   const onViewChange = useCallback(() => {}, []);
@@ -56,11 +70,12 @@ function Home() {
     const params = new URLSearchParams();
     params.set("b", basemap);
     if (selectedId) params.set("s", selectedId);
+    if (showPropertyBoundaries) params.set("eiendom", "1");
     history.replaceState(null, "", `#${params.toString()}`);
-  }, [basemap, selectedId]);
+  }, [basemap, selectedId, showPropertyBoundaries]);
 
-  const loading = !project.data || !fences.data || !annotations.data || !editable.initialized;
-  const anyError = project.error || fences.error || annotations.error;
+  const loading = !project.data || !features.data || !editable.initialized;
+  const anyError = project.error || features.error;
 
   const drawing = useMemo(
     () => ({
@@ -91,7 +106,7 @@ function Home() {
   }
 
   function resetView() {
-    setBasemap("standard");
+    setBasemap("print");
     setSelectedId(null);
     setDrawTool(null);
   }
@@ -102,14 +117,14 @@ function Home() {
         <div>
           <h1 className="text-lg font-semibold">Kunne ikke laste prosjektdata</h1>
           <p className="mt-2 text-sm text-slate-600">
-            {String(project.error ?? fences.error ?? annotations.error)}
+            {String(project.error ?? features.error)}
           </p>
         </div>
       </div>
     );
   }
 
-  if (loading || !project.data || !fences.data || !annotations.data) {
+  if (loading || !project.data || !features.data) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-sm text-slate-500">Laster prosjektdata …</div>
@@ -121,7 +136,7 @@ function Home() {
     <div className="flex h-screen flex-col bg-slate-50 text-slate-900">
       <Header
         project={project.data}
-        featureCount={editable.features.length}
+        features={editable.features}
         onPrint={() => window.print()}
         onExport={exportState}
         onImport={(fs) => {
@@ -149,6 +164,8 @@ function Home() {
                 onSelect={setSelectedId}
                 onViewChange={onViewChange}
                 onUpdateGeometry={editable.updateGeometry}
+                showPropertyBoundaries={showPropertyBoundaries}
+                propertyBoundaries={propertyBoundaries.data}
                 drawing={drawing}
               />
             </Suspense>
@@ -157,6 +174,14 @@ function Home() {
           <div className="no-print pointer-events-none absolute left-3 top-3 z-10 flex flex-col gap-2">
             <div className="pointer-events-auto">
               <BasemapSwitcher value={basemap} onChange={setBasemap} />
+            </div>
+            <div className="pointer-events-auto">
+              <PropertyBoundariesToggle
+                checked={showPropertyBoundaries}
+                onChange={setShowPropertyBoundaries}
+                loading={propertyBoundaries.loading}
+                error={propertyBoundaries.error}
+              />
             </div>
             <div className="pointer-events-auto w-56">
               <FeatureListPanel
@@ -187,9 +212,11 @@ function Home() {
               onUpdate={editable.updateProperties}
               onDeselect={() => setSelectedId(null)}
             />
-            <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">
-              {project.data.disclaimer}
-            </p>
+            {project.data.disclaimer ? (
+              <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">
+                {project.data.disclaimer}
+              </p>
+            ) : null}
           </aside>
         )}
       </div>
@@ -199,7 +226,7 @@ function Home() {
 
 function Header({
   project,
-  featureCount,
+  features,
   onPrint,
   onExport,
   onImport,
@@ -209,7 +236,7 @@ function Header({
   panelOpen,
 }: {
   project: ProjectConfig;
-  featureCount: number;
+  features: EditableFeature[];
   onPrint: () => void;
   onExport: () => void;
   onImport: (features: EditableFeature[]) => void;
@@ -221,6 +248,19 @@ function Header({
   const fileRef = useRef<HTMLInputElement>(null);
   const [importErr, setImportErr] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<EditableFeature[] | null>(null);
+  const [showGeoJson, setShowGeoJson] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const featureCount = features.length;
+
+  async function copyGeoJson() {
+    try {
+      await navigator.clipboard.writeText(geoJsonText(features));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   function handleImportFile(file: File) {
     file.text().then((text) => {
@@ -254,6 +294,12 @@ function Header({
         </div>
         <div className="flex flex-wrap items-center justify-end gap-1.5">
           <HeaderBtn onClick={onPrint}>Skriv ut</HeaderBtn>
+          <HeaderBtn onClick={() => setShowGeoJson(true)} disabled={featureCount === 0}>
+            Vis GeoJSON
+          </HeaderBtn>
+          <HeaderBtn onClick={copyGeoJson} disabled={featureCount === 0}>
+            {copied ? "Kopiert!" : "Kopier GeoJSON"}
+          </HeaderBtn>
           <HeaderBtn onClick={onExport} disabled={featureCount === 0}>
             Eksporter GeoJSON
           </HeaderBtn>
@@ -298,6 +344,24 @@ function Header({
           </button>
         </div>
       )}
+
+      <Dialog open={showGeoJson} onOpenChange={setShowGeoJson}>
+        <DialogContent className="max-h-[85vh] max-w-3xl gap-3 overflow-hidden sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>GeoJSON</DialogTitle>
+            <DialogDescription>
+              {featureCount} objekt{featureCount === 1 ? "" : "er"} i FeatureCollection
+            </DialogDescription>
+          </DialogHeader>
+          <pre className="max-h-[min(60vh,32rem)] overflow-auto rounded-md border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800">
+            {geoJsonText(features)}
+          </pre>
+          <DialogFooter>
+            <HeaderBtn onClick={copyGeoJson}>{copied ? "Kopiert!" : "Kopier GeoJSON"}</HeaderBtn>
+            <HeaderBtn onClick={() => setShowGeoJson(false)}>Lukk</HeaderBtn>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </header>
   );
 }

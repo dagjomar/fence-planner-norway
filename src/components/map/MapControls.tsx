@@ -15,3 +15,35 @@ export function BasemapSwitcher({ value, onChange }: { value: BasemapId; onChang
     </div>
   );
 }
+
+export function PropertyBoundariesToggle({
+  checked,
+  onChange,
+  loading,
+  error,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  loading?: boolean;
+  error?: string | null;
+}) {
+  return (
+    <div className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 shadow-sm">
+      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+        <input
+          type="checkbox"
+          className="rounded border-slate-300"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+        Eiendomsgrenser
+        {loading && <span className="font-normal text-slate-400">Laster …</span>}
+      </label>
+      {error && (
+        <p className="mt-1 max-w-[14rem] text-[10px] leading-snug text-red-600" title={error}>
+          Kunne ikke hente Matrikkel-data
+        </p>
+      )}
+    </div>
+  );
+}

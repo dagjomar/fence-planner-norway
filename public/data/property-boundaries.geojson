@@ -1,24 +1,5 @@
 {
   "type": "FeatureCollection",
-  "_comment": "Foreløpige, tilnærmede eiendomsgrenser. Erstatt med Matrikkel/Kartverket-data.",
-  "features": [
-    {
-      "type": "Feature",
-      "id": "gl16",
-      "geometry": { "type": "Polygon", "coordinates": [[[10.3693299,63.3863083],[10.3698872,63.3862035],[10.3697248,63.3860554],[10.3695777,63.3858689],[10.3694359,63.3858931],[10.3693299,63.3863083]]] },
-      "properties": { "address": "Gammel-lina 16", "code": "GL16" }
-    },
-    {
-      "type": "Feature",
-      "id": "gl18",
-      "geometry": { "type": "Polygon", "coordinates": [[[10.3698872,63.3862035],[10.3700666,63.386376],[10.3701113,63.3864455],[10.3698796,63.3862008],[10.3698010,63.3861327],[10.3698872,63.3862035]]] },
-      "properties": { "address": "Gammel-lina 18", "code": "GL18" }
-    },
-    {
-      "type": "Feature",
-      "id": "gl20",
-      "geometry": { "type": "Polygon", "coordinates": [[[10.3700666,63.386376],[10.3703918,63.3866669],[10.3701437,63.3867251],[10.3694928,63.3865691],[10.3701113,63.3864455],[10.3700666,63.386376]]] },
-      "properties": { "address": "Gammel-lina 20", "code": "GL20" }
-    }
-  ]
+  "_comment": "Ubrukt stub. Offisielle eiendomsgrenser lastes live fra api.norgeskart.no via project.json → properties.",
+  "features": []
 }

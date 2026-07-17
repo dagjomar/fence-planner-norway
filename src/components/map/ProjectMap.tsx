@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import maplibregl from "maplibre-gl";
 import type { Map as MLMap, MapLayerMouseEvent, MapMouseEvent } from "maplibre-gl";
-import { BASEMAPS, type BasemapId } from "@/lib/mapConfig";
+import { BASEMAPS, OWNER_COLORS, type BasemapId } from "@/lib/mapConfig";
 import { calculatedLengthMetres, formatMetres } from "@/lib/measurements";
 import {
   buildEditVerticesGeoJson,
@@ -9,7 +9,13 @@ import {
   buildMapGeoJson,
   featureLabel,
 } from "@/lib/featureHelpers";
-import type { EditableFeature, ProjectConfig } from "@/types";
+import { EMPTY_PROPERTY_BOUNDARIES } from "@/lib/matrikkel";
+import {
+  extractPolygonSnapGeometry,
+  findSnapTarget,
+  type LngLat,
+} from "@/lib/snapGeometry";
+import type { EditableFeature, ProjectConfig, PropertyBoundaryCollection } from "@/types";
 
 interface Props {
   project: ProjectConfig;
@@ -19,6 +25,8 @@ interface Props {
   onSelect: (id: string | null) => void;
   onViewChange?: (center: [number, number], zoom: number) => void;
   onUpdateGeometry: (id: string, geometry: EditableFeature["geometry"]) => void;
+  showPropertyBoundaries?: boolean;
+  propertyBoundaries?: PropertyBoundaryCollection;
   drawing: {
     tool: "line" | "point" | null;
     snap: boolean;
@@ -28,7 +36,18 @@ interface Props {
 }
 
 export default function ProjectMap(props: Props) {
-  const { project, features, basemap, selectedId, onSelect, onViewChange, onUpdateGeometry, drawing } = props;
+  const {
+    project,
+    features,
+    basemap,
+    selectedId,
+    onSelect,
+    onViewChange,
+    onUpdateGeometry,
+    drawing,
+    showPropertyBoundaries = false,
+    propertyBoundaries = EMPTY_PROPERTY_BOUNDARIES,
+  } = props;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -48,6 +67,10 @@ export default function ProjectMap(props: Props) {
   onUpdateGeometryRef.current = onUpdateGeometry;
   const selectedIdRef = useRef(selectedId);
   selectedIdRef.current = selectedId;
+  const showPropertyBoundariesRef = useRef(showPropertyBoundaries);
+  showPropertyBoundariesRef.current = showPropertyBoundaries;
+  const propertyBoundariesRef = useRef(propertyBoundaries);
+  propertyBoundariesRef.current = propertyBoundaries;
 
   const dragVertexRef = useRef<{ featureId: string; index: number } | null>(null);
   const notePopupRef = useRef<maplibregl.Popup | null>(null);
@@ -95,6 +118,66 @@ export default function ProjectMap(props: Props) {
   const vertexDownHandlerRef = useRef<((e: MapLayerMouseEvent) => void) | null>(null);
 
   function addSourcesAndLayers(map: MLMap) {
+    const boundaryVisibility = showPropertyBoundariesRef.current ? "visible" : "none";
+
+    map.addSource("property-boundaries", {
+      type: "geojson",
+      data: propertyBoundariesRef.current,
+    });
+    map.addLayer({
+      id: "property-boundaries-fill",
+      type: "fill",
+      source: "property-boundaries",
+      layout: { visibility: boundaryVisibility },
+      paint: {
+        "fill-color": [
+          "match",
+          ["get", "code"],
+          "GL16", OWNER_COLORS.GL16,
+          "GL18", OWNER_COLORS.GL18,
+          "GL20", OWNER_COLORS.GL20,
+          "#64748b",
+        ],
+        "fill-opacity": 0.18,
+      },
+    });
+    map.addLayer({
+      id: "property-boundaries-outline",
+      type: "line",
+      source: "property-boundaries",
+      layout: { visibility: boundaryVisibility },
+      paint: {
+        "line-color": [
+          "match",
+          ["get", "code"],
+          "GL16", OWNER_COLORS.GL16,
+          "GL18", OWNER_COLORS.GL18,
+          "GL20", OWNER_COLORS.GL20,
+          "#64748b",
+        ],
+        "line-width": 2.5,
+        "line-opacity": 0.9,
+      },
+    });
+    map.addLayer({
+      id: "property-boundaries-label",
+      type: "symbol",
+      source: "property-boundaries",
+      layout: {
+        visibility: boundaryVisibility,
+        "text-field": ["concat", ["get", "address"], "\n", ["get", "matrikkelNr"]],
+        "text-size": 11,
+        "text-font": ["Noto Sans Regular"],
+        "text-anchor": "center",
+        "text-allow-overlap": false,
+      },
+      paint: {
+        "text-color": "#0f172a",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.5,
+      },
+    });
+
     map.addSource("features", {
       type: "geojson",
       data: buildMapGeoJson(featuresRef.current, selectedIdRef.current),
@@ -107,8 +190,8 @@ export default function ProjectMap(props: Props) {
       source: "features",
       filter: ["==", ["get", "_geomType"], "line"],
       paint: {
-        "line-color": ["get", "_color"],
-        "line-width": ["case", ["==", ["get", "_selected"], 1], 6, 4],
+        "line-color": "#dc2626",
+        "line-width": ["case", ["==", ["get", "_selected"], 1], 8, 6],
         "line-opacity": ["case", ["==", ["get", "_muted"], 1], 0.45, 1],
         "line-dasharray": [
           "case",
@@ -126,14 +209,16 @@ export default function ProjectMap(props: Props) {
       source: "feature-labels",
       layout: {
         "text-field": ["get", "label"],
-        "text-size": 12,
+        "text-size": 16,
         "text-font": ["Noto Sans Regular"],
-        "text-allow-overlap": false,
+        "text-anchor": "center",
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
       },
       paint: {
         "text-color": "#0f172a",
         "text-halo-color": "#ffffff",
-        "text-halo-width": 2,
+        "text-halo-width": 2.5,
       },
     });
 
@@ -144,13 +229,7 @@ export default function ProjectMap(props: Props) {
       filter: ["==", ["get", "_geomType"], "point"],
       paint: {
         "circle-radius": ["case", ["==", ["get", "_selected"], 1], 10, 8],
-        "circle-color": [
-          "match",
-          ["get", "importance"],
-          "high", "#dc2626",
-          "medium", "#d97706",
-          "#0891b2",
-        ],
+        "circle-color": "#0891b2",
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": 2,
       },
@@ -162,14 +241,14 @@ export default function ProjectMap(props: Props) {
       type: "line",
       source: "drawing",
       filter: ["==", ["geometry-type"], "LineString"],
-      paint: { "line-color": "#0d9488", "line-width": 3 },
+      paint: { "line-color": "#dc2626", "line-width": 6 },
     });
     map.addLayer({
       id: "drawing-points",
       type: "circle",
       source: "drawing",
       filter: ["==", ["geometry-type"], "Point"],
-      paint: { "circle-radius": 5, "circle-color": "#ffffff", "circle-stroke-color": "#0d9488", "circle-stroke-width": 2 },
+      paint: { "circle-radius": 6, "circle-color": "#ffffff", "circle-stroke-color": "#dc2626", "circle-stroke-width": 3 },
     });
 
     map.addSource("edit-vertices", { type: "geojson", data: buildEditVerticesGeoJson(null) });
@@ -180,7 +259,7 @@ export default function ProjectMap(props: Props) {
       paint: {
         "circle-radius": 8,
         "circle-color": "#ffffff",
-        "circle-stroke-color": "#0d9488",
+        "circle-stroke-color": "#dc2626",
         "circle-stroke-width": 3,
       },
     });
@@ -192,10 +271,10 @@ export default function ProjectMap(props: Props) {
     if (lineClickHandlerRef.current) map.off("click", "features-line", lineClickHandlerRef.current);
     lineClickHandlerRef.current = (e) => {
       if (drawingRef.current.tool === "line") return;
-      const f = e.features?.[0];
-      if (f?.id == null) return;
+      if (dragVertexRef.current) return;
+      const id = pickFeatureId(e.features, selectedIdRef.current);
+      if (id == null) return;
       e.preventDefault();
-      const id = String(f.id);
       const feature = featuresRef.current.find((x) => x.id === id);
       if (feature) showFeaturePopup(map, notePopupRef, feature, [e.lngLat.lng, e.lngLat.lat]);
       onSelectRef.current(id);
@@ -207,10 +286,10 @@ export default function ProjectMap(props: Props) {
     if (pointClickHandlerRef.current) map.off("click", "features-point", pointClickHandlerRef.current);
     pointClickHandlerRef.current = (e) => {
       if (drawingRef.current.tool === "line") return;
-      const f = e.features?.[0];
-      if (f?.id == null) return;
+      if (dragVertexRef.current) return;
+      const id = pickFeatureId(e.features, selectedIdRef.current);
+      if (id == null) return;
       e.preventDefault();
-      const id = String(f.id);
       const feature = featuresRef.current.find((x) => x.id === id);
       if (feature) showFeaturePopup(map, notePopupRef, feature, [e.lngLat.lng, e.lngLat.lat]);
       onSelectRef.current(id);
@@ -221,12 +300,19 @@ export default function ProjectMap(props: Props) {
 
     if (vertexDownHandlerRef.current) map.off("mousedown", "edit-vertices", vertexDownHandlerRef.current);
     vertexDownHandlerRef.current = (e) => {
+      const featureId = selectedIdRef.current;
+      if (featureId == null) return;
+      // Prefer selecting another segment/point under the cursor over starting a vertex drag
+      const overlapping = map.queryRenderedFeatures(e.point, {
+        layers: ["features-line", "features-point"],
+      });
+      const other = overlapping.find((f) => featureEventId(f) !== featureId);
+      if (other) return;
+
       e.preventDefault();
       const f = e.features?.[0];
       if (!f) return;
       const index = (f.properties as { index: number }).index;
-      const featureId = selectedIdRef.current;
-      if (featureId == null) return;
       dragVertexRef.current = { featureId, index };
       map.dragPan.disable();
       map.getCanvas().style.cursor = "grabbing";
@@ -320,22 +406,27 @@ export default function ProjectMap(props: Props) {
     if (!drawing.snap) return coord;
     const map = mapRef.current;
     if (!map) return coord;
-    const px = map.project(coord);
-    let best: { d: number; c: [number, number] } | null = null;
+
+    const vertices: LngLat[] = [];
     for (const f of featuresRef.current) {
-      const coords =
-        f.geometry.type === "LineString"
-          ? f.geometry.coordinates
-          : f.geometry.type === "Point"
-            ? [f.geometry.coordinates]
-            : [];
-      for (const c of coords) {
-        const p = map.project(c as [number, number]);
-        const d = Math.hypot(p.x - px.x, p.y - px.y);
-        if (d < 14 && (!best || d < best.d)) best = { d, c: c as [number, number] };
+      if (f.geometry.type === "LineString") {
+        for (const c of f.geometry.coordinates) vertices.push(c as LngLat);
+      } else if (f.geometry.type === "Point") {
+        vertices.push(f.geometry.coordinates as LngLat);
       }
     }
-    return best ? best.c : coord;
+
+    const edges: [LngLat, LngLat][] = [];
+    if (showPropertyBoundariesRef.current) {
+      for (const f of propertyBoundariesRef.current.features) {
+        const extracted = extractPolygonSnapGeometry(f.geometry.coordinates as LngLat[][]);
+        vertices.push(...extracted.vertices);
+        edges.push(...extracted.edges);
+      }
+    }
+
+    const snapped = findSnapTarget(coord, (c) => map.project(c), { vertices, edges });
+    return snapped ?? coord;
   }
 
   function updateDrawing(coords: [number, number][], hover: [number, number] | null) {
@@ -374,26 +465,61 @@ export default function ProjectMap(props: Props) {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
+    const src = map.getSource("property-boundaries") as maplibregl.GeoJSONSource | undefined;
+    src?.setData(propertyBoundaries);
+  }, [propertyBoundaries, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const visibility = showPropertyBoundaries ? "visible" : "none";
+    for (const id of [
+      "property-boundaries-fill",
+      "property-boundaries-outline",
+      "property-boundaries-label",
+    ]) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", visibility);
+    }
+  }, [showPropertyBoundaries, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
     const feature = selectedId ? features.find((f) => f.id === selectedId) ?? null : null;
     const src = map.getSource("edit-vertices") as maplibregl.GeoJSONSource | undefined;
     src?.setData(buildEditVerticesGeoJson(feature));
   }, [selectedId, features, ready]);
 
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !ready || !selectedId) return;
-    const f = features.find((x) => x.id === selectedId);
-    if (!f || f.geometry.type !== "LineString") return;
-    const bounds = f.geometry.coordinates.reduce(
-      (b, c) => b.extend(c as [number, number]),
-      new maplibregl.LngLatBounds(f.geometry.coordinates[0] as [number, number], f.geometry.coordinates[0] as [number, number]),
-    );
-    map.fitBounds(bounds, { padding: 120, maxZoom: 20, duration: 500 });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId]);
+    function clearDrawingPreview() {
+      drawCoordsRef.current = [];
+      setDrawCoords([]);
+      hoverCoordRef.current = null;
+      setHoverCoord(null);
+      updateDrawing([], null);
+    }
 
-  useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      if (e.key === "Enter") {
+        if (typing) return;
+        const drawing = drawingRef.current;
+        if (drawing.tool !== "line") return;
+        e.preventDefault();
+        if (drawCoordsRef.current.length >= 2) {
+          drawing.onFinishLine(drawCoordsRef.current);
+        }
+        clearDrawingPreview();
+        return;
+      }
+
       if (e.key === "Escape") {
         notePopupRef.current?.remove();
         notePopupRef.current = null;
@@ -401,15 +527,7 @@ export default function ProjectMap(props: Props) {
           onSelectRef.current(null);
           return;
         }
-        drawCoordsRef.current = [];
-        setDrawCoords([]);
-        hoverCoordRef.current = null;
-        setHoverCoord(null);
-        const map = mapRef.current;
-        if (map) {
-          const src = map.getSource("drawing") as maplibregl.GeoJSONSource | undefined;
-          src?.setData({ type: "FeatureCollection", features: [] });
-        }
+        clearDrawingPreview();
       }
     }
     window.addEventListener("keydown", onKey);
@@ -427,7 +545,7 @@ export default function ProjectMap(props: Props) {
       <div ref={containerRef} className="h-full w-full" />
       {drawing.tool === "line" && (
         <div className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-teal-700 px-4 py-1.5 text-sm font-medium text-white shadow-lg">
-          Tegner linje · dobbelklikk for å avslutte
+          Tegner linje · Enter for å avslutte
           {drawCoords.length > 0 && (
             <span className="ml-2 rounded bg-white/20 px-2 py-0.5 font-mono">{formatMetres(liveLength)}</span>
           )}
@@ -474,4 +592,25 @@ function showFeaturePopup(
 
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+}
+
+function featureEventId(f: { id?: string | number; properties?: Record<string, unknown> | null }): string | null {
+  const propId = f.properties?.id;
+  if (typeof propId === "string" && propId) return propId;
+  if (typeof propId === "number") return String(propId);
+  // promoteId should already expose the string id; ignore numeric 0 placeholders
+  if (typeof f.id === "string" && f.id) return f.id;
+  if (typeof f.id === "number" && f.id !== 0) return String(f.id);
+  return null;
+}
+
+/** Prefer a non-selected feature when several overlap (shared corners / edit vertices). */
+function pickFeatureId(
+  features: Array<{ id?: string | number; properties?: Record<string, unknown> | null }> | undefined,
+  selectedId: string | null,
+): string | null {
+  if (!features?.length) return null;
+  const ids = features.map(featureEventId).filter((id): id is string => id != null);
+  if (ids.length === 0) return null;
+  return ids.find((id) => id !== selectedId) ?? ids[0];
 }

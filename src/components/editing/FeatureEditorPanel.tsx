@@ -16,22 +16,6 @@ interface Props {
   onDeselect: () => void;
 }
 
-const OWNER_OPTIONS = ["GL16", "GL18", "GL20", "Delt"];
-const STATUS_OPTIONS = [
-  { value: "proposed", label: "Foreslått" },
-  { value: "existing", label: "Eksisterende" },
-  { value: "optional", label: "Valgfri" },
-];
-const IMPORTANCE_OPTIONS = [
-  { value: "low", label: "Lav" },
-  { value: "medium", label: "Middels" },
-  { value: "high", label: "Høy" },
-];
-const CATEGORY_OPTIONS = [
-  "terrain", "gate", "connection", "foundation", "existing-structure",
-  "clarification-needed", "supplier", "dovre-municipality",
-];
-
 export function FeatureEditorPanel(p: Props) {
   return (
     <div className="flex flex-col gap-4">
@@ -49,10 +33,10 @@ export function FeatureEditorPanel(p: Props) {
         </div>
         <label className="mt-3 flex items-center gap-2 text-xs text-slate-700">
           <input type="checkbox" checked={p.snap} onChange={(e) => p.onSnap(e.target.checked)} />
-          Fest til andre punkter
+          Fest til punkter og eiendomsgrenser
         </label>
         <p className="mt-2 text-xs text-slate-500">
-          Klikk for å legge til punkter. Dobbelklikk avslutter linje. Dra punkter for å flytte. Esc avbryter.
+          Klikk for å legge til punkter. Enter avslutter linje. Dra punkter for å flytte. Esc avbryter.
         </p>
       </section>
 
@@ -90,35 +74,7 @@ function FeaturePropertiesEditor({
           <Field label="Navn">
             <input type="text" value={str(p.name)} onChange={(e) => onUpdate({ name: e.target.value })} className={inputCls} />
           </Field>
-          <Field label="Segmentnummer">
-            <input type="text" value={str(p.segmentNumber)} onChange={(e) => onUpdate({ segmentNumber: e.target.value })} className={inputCls} />
-          </Field>
-          <Field label="Ansvarlig eiendom">
-            <select value={str(p.responsibleProperty)} onChange={(e) => onUpdate({ responsibleProperty: e.target.value })} className={inputCls}>
-              <option value="">— Velg —</option>
-              {OWNER_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
-          </Field>
-          <Field label="Status">
-            <select value={str(p.status) || "proposed"} onChange={(e) => onUpdate({ status: e.target.value })} className={inputCls}>
-              {STATUS_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-            </select>
-          </Field>
-          <Field label="Gjerdetype">
-            <input type="text" value={str(p.fenceType)} onChange={(e) => onUpdate({ fenceType: e.target.value })} className={inputCls} />
-          </Field>
-          <Field label="Høyde (cm)">
-            <input type="number" min={0} value={num(p.heightCm)} onChange={(e) => onUpdate({ heightCm: e.target.value === "" ? 0 : Number(e.target.value) })} className={inputCls} />
-          </Field>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
-            <input type="checkbox" checked={p.lighting === true} onChange={(e) => onUpdate({ lighting: e.target.checked })} />
-            Med lys
-          </label>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
-            <input type="checkbox" checked={p.includeInQuote !== false} onChange={(e) => onUpdate({ includeInQuote: e.target.checked })} />
-            Med i tilbud
-          </label>
-          <Field label="Beskrivelse">
+          <Field label="Notater">
             <textarea value={str(p.description)} onChange={(e) => onUpdate({ description: e.target.value })} rows={3} className={inputCls} />
           </Field>
           <p className="text-xs text-slate-500">Kartberegnet lengde: {formatMetres(len)}</p>
@@ -138,16 +94,6 @@ function FeaturePropertiesEditor({
           </Field>
           <Field label="Tekst">
             <textarea value={str(p.text)} onChange={(e) => onUpdate({ text: e.target.value })} rows={4} className={inputCls} />
-          </Field>
-          <Field label="Kategori">
-            <select value={str(p.category)} onChange={(e) => onUpdate({ category: e.target.value })} className={inputCls}>
-              {CATEGORY_OPTIONS.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </Field>
-          <Field label="Viktighet">
-            <select value={str(p.importance) || "medium"} onChange={(e) => onUpdate({ importance: e.target.value })} className={inputCls}>
-              {IMPORTANCE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-            </select>
           </Field>
         </div>
       </section>
@@ -193,8 +139,4 @@ const inputCls = "w-full rounded-md border border-slate-300 bg-white px-2 py-1.5
 
 function str(v: unknown): string {
   return typeof v === "string" ? v : v == null ? "" : String(v);
-}
-
-function num(v: unknown): number | "" {
-  return typeof v === "number" ? v : "";
 }

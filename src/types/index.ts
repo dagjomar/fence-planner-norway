@@ -36,16 +36,6 @@ export interface FenceCollection {
 export interface AnnotationProperties {
   title: string;
   text: string;
-  category:
-    | "terrain"
-    | "gate"
-    | "connection"
-    | "foundation"
-    | "existing-structure"
-    | "clarification-needed"
-    | "supplier"
-    | "dovre-municipality";
-  importance: "low" | "medium" | "high";
 }
 
 export interface AnnotationFeature {
@@ -55,9 +45,12 @@ export interface AnnotationFeature {
   properties: AnnotationProperties;
 }
 
-export interface AnnotationCollection {
-  type: "FeatureCollection";
-  features: AnnotationFeature[];
+/** Matrikkel teig for one project property (Norgeskart API path). */
+export interface ProjectProperty {
+  code: OwnerCode | string;
+  address: string;
+  /** Path segment for https://api.norgeskart.no/v1/teiger/{teigPath}/ */
+  teigPath: string;
 }
 
 export interface ProjectConfig {
@@ -66,7 +59,31 @@ export interface ProjectConfig {
   lastUpdated: string;
   location: string;
   map: { center: [number, number]; zoom: number; minZoom: number; maxZoom: number };
+  properties?: ProjectProperty[];
   disclaimer: string;
+}
+
+export interface PropertyBoundaryProperties {
+  code: string;
+  address: string;
+  teigId: string;
+  matrikkelNr: string;
+  arealM2: number | null;
+  kommunenr: string;
+  gardsnr: string;
+  bruksnr: string;
+}
+
+export interface PropertyBoundaryFeature {
+  type: "Feature";
+  id: string;
+  geometry: { type: "Polygon"; coordinates: [number, number][][] };
+  properties: PropertyBoundaryProperties;
+}
+
+export interface PropertyBoundaryCollection {
+  type: "FeatureCollection";
+  features: PropertyBoundaryFeature[];
 }
 
 export interface ProductInfo {

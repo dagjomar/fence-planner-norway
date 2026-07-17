@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type {
-  AnnotationCollection,
-  EditableFeature,
-  FenceCollection,
-} from "@/types";
+import type { EditableCollection, EditableFeature } from "@/types";
 
 const HISTORY_LIMIT = 30;
 
@@ -15,38 +11,24 @@ interface State {
 
 const initial: State = { present: [], past: [], future: [] };
 
-export function mergeStaticFeatures(
-  fences: FenceCollection,
-  annotations: AnnotationCollection,
-): EditableFeature[] {
-  return [
-    ...fences.features.map((f) => ({
-      type: "Feature" as const,
-      id: f.id,
-      geometry: f.geometry,
-      properties: { ...f.properties },
-    })),
-    ...annotations.features.map((f) => ({
-      type: "Feature" as const,
-      id: f.id,
-      geometry: f.geometry,
-      properties: { ...f.properties },
-    })),
-  ];
+export function toEditableFeatures(collection: EditableCollection): EditableFeature[] {
+  return collection.features.map((f) => ({
+    type: "Feature" as const,
+    id: f.id,
+    geometry: f.geometry,
+    properties: { ...f.properties },
+  }));
 }
 
-export function useEditableFeatures(
-  fences: FenceCollection | undefined,
-  annotations: AnnotationCollection | undefined,
-) {
+export function useEditableFeatures(staticData: EditableCollection | null | undefined) {
   const [state, setState] = useState<State>(initial);
   const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
-    if (!fences || !annotations || initialized) return;
-    setState({ present: mergeStaticFeatures(fences, annotations), past: [], future: [] });
+    if (!staticData || initialized) return;
+    setState({ present: toEditableFeatures(staticData), past: [], future: [] });
     setInitialized(true);
-  }, [fences, annotations, initialized]);
+  }, [staticData, initialized]);
 
   const commit = useCallback((next: EditableFeature[]) => {
     setState((s) => ({
@@ -104,9 +86,9 @@ export function useEditableFeatures(
   }, []);
 
   const resetToStatic = useCallback(() => {
-    if (!fences || !annotations) return;
-    commit(mergeStaticFeatures(fences, annotations));
-  }, [fences, annotations, commit]);
+    if (!staticData) return;
+    commit(toEditableFeatures(staticData));
+  }, [staticData, commit]);
 
   return {
     features: state.present,

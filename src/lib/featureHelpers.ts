@@ -1,5 +1,5 @@
 import type { EditableFeature } from "@/types";
-import { calculatedLengthMetres, formatMetres } from "@/lib/measurements";
+import { calculatedLengthMetres, formatMetres, midpoint } from "@/lib/measurements";
 import { colorForOwner } from "@/lib/mapConfig";
 
 let counter = 0;
@@ -53,21 +53,7 @@ export function createLineFeature(coords: [number, number][]): EditableFeature {
     geometry: { type: "LineString", coordinates: coords },
     properties: {
       name: "Ny linje",
-      segmentNumber: "",
-      ownerGroup: "",
-      responsibleProperty: "",
-      category: "other",
-      status: "proposed",
-      fenceType: "",
-      installationType: "ground-mounted",
-      heightCm: 100,
-      foundationType: "to-be-decided",
-      lighting: false,
-      lengthOverrideMetres: null,
       description: "",
-      supplierComment: "",
-      dovreComment: "",
-      includeInQuote: true,
     },
   };
 }
@@ -80,8 +66,6 @@ export function createPointFeature(coord: [number, number]): EditableFeature {
     properties: {
       title: "Nytt notat",
       text: "",
-      category: "clarification-needed",
-      importance: "medium",
     },
   };
 }
@@ -104,6 +88,7 @@ export function buildMapGeoJson(
           geometry: f.geometry,
           properties: {
             ...f.properties,
+            id: f.id,
             _geomType: "line",
             _color: colorForOwner(typeof owner === "string" ? owner : ""),
             _dashed: status === "existing" ? 1 : status === "optional" ? 2 : 0,
@@ -118,6 +103,7 @@ export function buildMapGeoJson(
         geometry: f.geometry,
         properties: {
           ...f.properties,
+          id: f.id,
           _geomType: "point",
           _selected: selected,
         },
@@ -133,23 +119,17 @@ export function buildLabelGeoJson(features: EditableFeature[]): GeoJSON.FeatureC
       const off = f.properties.lengthOverrideMetres;
       const len =
         typeof off === "number" ? off : calculatedLengthMetres(f.geometry.coordinates);
-      const seg = f.properties.segmentNumber;
       const mid = midpoint(f.geometry.coordinates);
       return {
         type: "Feature",
         id: `${f.id}-label`,
         geometry: { type: "Point", coordinates: mid },
         properties: {
-          label: `${typeof seg === "string" ? seg : "?"} · ${formatMetres(len)}`,
+          label: formatMetres(len),
         },
       };
     }),
   };
-}
-
-function midpoint(coords: [number, number][]): [number, number] {
-  const i = Math.floor(coords.length / 2);
-  return coords[i] ?? coords[0];
 }
 
 export function buildEditVerticesGeoJson(feature: EditableFeature | null): GeoJSON.FeatureCollection {

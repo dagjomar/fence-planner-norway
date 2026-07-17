@@ -1,24 +1,38 @@
 import type { StyleSpecification } from "maplibre-gl";
 
-/** Keyless basemaps that work under GitHub Pages without secrets. */
+/**
+ * Keyless basemaps that work under GitHub Pages without secrets.
+ *
+ * Kartverket WMTS (Web Mercator) — note {z}/{y}/{x} order, not OSM's {z}/{x}/{y}.
+ * Docs: https://cache.kartverket.no/
+ */
 export type BasemapId = "standard" | "aerial" | "print";
+
+const KARTVERKET_ATTR = "© Kartverket";
+
+function kartverketStyle(layer: "topo" | "topograatone"): StyleSpecification {
+  return {
+    version: 8,
+    sources: {
+      kartverket: {
+        type: "raster",
+        tiles: [
+          `https://cache.kartverket.no/v1/wmts/1.0.0/${layer}/default/webmercator/{z}/{y}/{x}.png`,
+        ],
+        tileSize: 256,
+        attribution: KARTVERKET_ATTR,
+        // Kartverket webmercator matrices stop at z18; MapLibre overzooms beyond that.
+        maxzoom: 18,
+      },
+    },
+    layers: [{ id: "kartverket", type: "raster", source: "kartverket" }],
+  };
+}
 
 export const BASEMAPS: Record<BasemapId, { label: string; style: StyleSpecification }> = {
   standard: {
-    label: "Standardkart",
-    style: {
-      version: 8,
-      sources: {
-        osm: {
-          type: "raster",
-          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-          tileSize: 256,
-          attribution: "© OpenStreetMap-bidragsytere",
-          maxzoom: 19,
-        },
-      },
-      layers: [{ id: "osm", type: "raster", source: "osm" }],
-    },
+    label: "Norgeskart",
+    style: kartverketStyle("topo"),
   },
   aerial: {
     label: "Flyfoto",
@@ -39,24 +53,8 @@ export const BASEMAPS: Record<BasemapId, { label: string; style: StyleSpecificat
     },
   },
   print: {
-    label: "Lyskart (utskrift)",
-    style: {
-      version: 8,
-      sources: {
-        carto: {
-          type: "raster",
-          tiles: [
-            "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-            "https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-            "https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-          ],
-          tileSize: 256,
-          attribution: "© OpenStreetMap-bidragsytere, © CARTO",
-          maxzoom: 20,
-        },
-      },
-      layers: [{ id: "carto", type: "raster", source: "carto" }],
-    },
+    label: "Gråtone",
+    style: kartverketStyle("topograatone"),
   },
 };
 

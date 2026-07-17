@@ -42,13 +42,20 @@ Lokal Pages-build: `bun run build:pages` (bruker `vite.spa.config.ts`).
 
 ## Kart og API-nøkler
 
-Alle standard-basiskart i første versjon er **nøkkelfrie**:
+Alle standard-basiskart er **nøkkelfrie**:
 
-| ID         | Kilde                   | Bruk                          |
-| ---------- | ----------------------- | ----------------------------- |
-| standard   | OpenStreetMap raster    | Vanlig visning                |
-| aerial     | Esri World Imagery      | Flyfoto                       |
-| print      | Carto Positron          | Lyst kart for utskrift        |
+| ID         | Kilde                                      | Bruk                          |
+| ---------- | ------------------------------------------ | ----------------------------- |
+| standard   | Kartverket topo (Norgeskart)               | Vanlig visning                |
+| aerial     | Esri World Imagery                         | Flyfoto (høy zoom)            |
+| print      | Kartverket topograatone (gråtone)          | Lyst kart for utskrift        |
+
+Kartverket-tiles: `https://cache.kartverket.no/v1/wmts/1.0.0/{lag}/default/webmercator/{z}/{y}/{x}.png`
+(maks z18; kartet overzoomes videre for gjerderedigering).
+
+Toggle **Eiendomsgrenser** henter offisielle teiger fra
+`https://api.norgeskart.no/v1/teiger/{kommunenr}-{gardsnr}-{bruksnr}-{festenr}-{seksjonsnr}/`
+(konfigurert i `project.json` → `properties`).
 
 For å bytte inn en kommersiell leverandør (f.eks. MapTiler):
 
@@ -69,7 +76,10 @@ Konfig for tittel, status, sist oppdatert, kartsentrum og zoom.
 
 ### `fence-segments.geojson`
 
-Én `LineString`-feature per gjerdesegment. Skjema for `properties`:
+Én FeatureCollection med både gjerdesegmenter (`LineString`) og
+notatpunkter (`Point`). Geometritypen avgjør hvilket properties-skjema som gjelder.
+
+**LineString – gjerdesegment:**
 
 | Felt                   | Type      | Beskrivelse |
 | ---------------------- | --------- | ----------- |
@@ -94,16 +104,20 @@ Konfig for tittel, status, sist oppdatert, kartsentrum og zoom.
 Sett `lengthOverrideMetres` når du har en oppmålt verdi – da vises den som
 offisiell lengde, og kartberegningen vises som sekundær informasjon.
 
-### `annotations.geojson`
+**Point – notat:**
 
-Punkt-features med `title`, `text`, `category`
-(`terrain`, `gate`, `connection`, `foundation`, `existing-structure`,
-`clarification-needed`, `supplier`, `dovre-municipality`) og `importance`.
+| Felt         | Type   | Beskrivelse |
+| ------------ | ------ | ----------- |
+| `title`      | string | Kort tittel |
+| `text`       | string | Notattekst |
+| `category`   | string | `terrain`, `gate`, `connection`, `foundation`, `existing-structure`, `clarification-needed`, `supplier`, `dovre-municipality` |
+| `importance` | string | `low`, `medium`, `high` |
 
-### `property-boundaries.geojson`
+### `project.json` → `properties`
 
-Polygon-features med `address` og `code`. Foreløpige verdier – erstatt med
-data fra Kartverket/Matrikkelen.
+Matrikkel-teiger for toggle **Eiendomsgrenser**, f.eks.
+`teigPath: "5001-101-58-0-0"` (kommune–gård–bruk–feste–seksjon).
+Hentes live fra Norgeskart API når toggelen er på.
 
 ### `products.json`
 

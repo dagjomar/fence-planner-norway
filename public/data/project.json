@@ -4,10 +4,27 @@
   "lastUpdated": "2026-07-16",
   "location": "Gammel-lina 16, 18 og 20, Trondheim",
   "map": {
-    "center": [10.3698, 63.38635],
+    "center": [10.369414494547186, 63.38622255264869],
     "zoom": 18.5,
     "minZoom": 14,
     "maxZoom": 22
   },
-  "disclaimer": "Lengder og plasseringer må kvalitetssikres med oppmåling på stedet før bestilling og montering."
+  "properties": [
+    {
+      "code": "GL16",
+      "address": "Gammel-lina 16",
+      "teigPath": "5001-101-58-0-0"
+    },
+    {
+      "code": "GL18",
+      "address": "Gammel-lina 18",
+      "teigPath": "5001-101-55-0-0"
+    },
+    {
+      "code": "GL20",
+      "address": "Gammel-lina 20",
+      "teigPath": "5001-101-51-0-0"
+    }
+  ],
+  "disclaimer": ""
 }
