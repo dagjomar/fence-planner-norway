@@ -27,12 +27,18 @@ Arbeidsflyten `.github/workflows/deploy-pages.yml` bygger prosjektet på
 `BASE_URL=/<repo-navn>/` slik at ressurser og datafiler under
 `public/data/` fungerer på understi.
 
-> **Merk:** Dette prosjektet bruker TanStack Start (SSR-kapabel).
-> GitHub Pages er ren statisk hosting. Om standard-buildet ikke gir en ren
-> statisk `dist/`-mappe, må du legge til en separat SPA-buildkonfigurasjon
-> (`vite.spa.config.ts` med en tradisjonell `index.html`-inngang) og
-> peke workflowen mot den. Selve appen er bevisst skrevet så
-> klient-only at dette er en mekanisk endring.
+### Engangsoppsett (påkrevd)
+
+Aktiver GitHub Pages i repo-innstillingene før første deploy:
+
+1. Åpne **Settings → Pages** i GitHub-repoet.
+2. Under **Build and deployment**, sett **Source** til **GitHub Actions**.
+3. Kjør workflowen på nytt (eller push til `main`).
+
+Uten dette feiler deploy-steget med `404 Not Found`, fordi GitHub ikke har
+noe Pages-mål å publisere til.
+
+Lokal Pages-build: `bun run build:pages` (bruker `vite.spa.config.ts`).
 
 ## Kart og API-nøkler
 
