@@ -5,7 +5,13 @@ import { useEditableFeatures } from "@/hooks/useEditableFeatures";
 import { usePropertyBoundaries } from "@/hooks/usePropertyBoundaries";
 import type { EditableCollection, EditableFeature, ProjectConfig } from "@/types";
 import type { BasemapId } from "@/lib/mapConfig";
-import { BasemapSwitcher, PropertyBoundariesToggle } from "@/components/map/MapControls";
+import {
+  BasemapSwitcher,
+  FenceExtrusionToggle,
+  MapViewInfo,
+  PropertyBoundariesToggle,
+  type MapViewState,
+} from "@/components/map/MapControls";
 import { FeatureListPanel } from "@/components/editing/FeatureListPanel";
 import { FeatureEditorPanel } from "@/components/editing/FeatureEditorPanel";
 import { createLineFeature, createPointFeature } from "@/lib/featureHelpers";
@@ -49,6 +55,8 @@ function Home() {
   const [drawTool, setDrawTool] = useState<"line" | "point" | null>(null);
   const [snap, setSnap] = useState(true);
   const [showPropertyBoundaries, setShowPropertyBoundaries] = useState(false);
+  const [extrudeFences, setExtrudeFences] = useState(false);
+  const [mapView, setMapView] = useState<MapViewState | null>(null);
 
   const propertyBoundaries = usePropertyBoundaries(
     showPropertyBoundaries,
@@ -62,17 +70,21 @@ function Home() {
     if (b && ["standard", "aerial", "print"].includes(b)) setBasemap(b);
     if (s) setSelectedId(s);
     if (params.get("eiendom") === "1") setShowPropertyBoundaries(true);
+    if (params.get("3d") === "1") setExtrudeFences(true);
   }, []);
 
-  const onViewChange = useCallback(() => {}, []);
+  const onViewChange = useCallback((view: MapViewState) => {
+    setMapView(view);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams();
     params.set("b", basemap);
     if (selectedId) params.set("s", selectedId);
     if (showPropertyBoundaries) params.set("eiendom", "1");
+    if (extrudeFences) params.set("3d", "1");
     history.replaceState(null, "", `#${params.toString()}`);
-  }, [basemap, selectedId, showPropertyBoundaries]);
+  }, [basemap, selectedId, showPropertyBoundaries, extrudeFences]);
 
   const loading = !project.data || !features.data || !editable.initialized;
   const anyError = project.error || features.error;
@@ -166,6 +178,7 @@ function Home() {
                 onUpdateGeometry={editable.updateGeometry}
                 showPropertyBoundaries={showPropertyBoundaries}
                 propertyBoundaries={propertyBoundaries.data}
+                extrudeFences={extrudeFences}
                 drawing={drawing}
               />
             </Suspense>
@@ -182,6 +195,12 @@ function Home() {
                 loading={propertyBoundaries.loading}
                 error={propertyBoundaries.error}
               />
+            </div>
+            <div className="pointer-events-auto">
+              <FenceExtrusionToggle checked={extrudeFences} onChange={setExtrudeFences} />
+            </div>
+            <div className="pointer-events-auto">
+              <MapViewInfo view={mapView} />
             </div>
             <div className="pointer-events-auto w-56">
               <FeatureListPanel

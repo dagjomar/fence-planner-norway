@@ -9,6 +9,7 @@ import {
   buildMapGeoJson,
   featureLabel,
 } from "@/lib/featureHelpers";
+import { buildExtrudedFenceGeoJson } from "@/lib/fenceExtrusion";
 import { EMPTY_PROPERTY_BOUNDARIES } from "@/lib/matrikkel";
 import {
   extractPolygonSnapGeometry,
@@ -23,10 +24,16 @@ interface Props {
   basemap: BasemapId;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
-  onViewChange?: (center: [number, number], zoom: number) => void;
+  onViewChange?: (view: {
+    center: [number, number];
+    zoom: number;
+    pitch: number;
+    bearing: number;
+  }) => void;
   onUpdateGeometry: (id: string, geometry: EditableFeature["geometry"]) => void;
   showPropertyBoundaries?: boolean;
   propertyBoundaries?: PropertyBoundaryCollection;
+  extrudeFences?: boolean;
   drawing: {
     tool: "line" | "point" | null;
     snap: boolean;
@@ -47,6 +54,7 @@ export default function ProjectMap(props: Props) {
     drawing,
     showPropertyBoundaries = false,
     propertyBoundaries = EMPTY_PROPERTY_BOUNDARIES,
+    extrudeFences = false,
   } = props;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -65,12 +73,16 @@ export default function ProjectMap(props: Props) {
   onSelectRef.current = onSelect;
   const onUpdateGeometryRef = useRef(onUpdateGeometry);
   onUpdateGeometryRef.current = onUpdateGeometry;
+  const onViewChangeRef = useRef(onViewChange);
+  onViewChangeRef.current = onViewChange;
   const selectedIdRef = useRef(selectedId);
   selectedIdRef.current = selectedId;
   const showPropertyBoundariesRef = useRef(showPropertyBoundaries);
   showPropertyBoundariesRef.current = showPropertyBoundaries;
   const propertyBoundariesRef = useRef(propertyBoundaries);
   propertyBoundariesRef.current = propertyBoundaries;
+  const extrudeFencesRef = useRef(extrudeFences);
+  extrudeFencesRef.current = extrudeFences;
 
   const dragVertexRef = useRef<{ featureId: string; index: number } | null>(null);
   const notePopupRef = useRef<maplibregl.Popup | null>(null);
@@ -82,21 +94,31 @@ export default function ProjectMap(props: Props) {
       style: BASEMAPS[basemap].style,
       center: project.map.center,
       zoom: project.map.zoom,
+      pitch: project.map.pitch ?? 0,
+      bearing: project.map.bearing ?? 0,
       minZoom: project.map.minZoom,
       maxZoom: project.map.maxZoom,
     });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
     mapRef.current = map;
+
+    function reportView() {
+      const c = map.getCenter();
+      onViewChangeRef.current?.({
+        center: [c.lng, c.lat],
+        zoom: map.getZoom(),
+        pitch: map.getPitch(),
+        bearing: map.getBearing(),
+      });
+    }
 
     map.on("load", () => {
       setReady(true);
       addSourcesAndLayers(map);
+      reportView();
     });
-    map.on("moveend", () => {
-      const c = map.getCenter();
-      onViewChange?.([c.lng, c.lat], map.getZoom());
-    });
+    map.on("moveend", reportView);
     return () => {
       map.remove();
       mapRef.current = null;
@@ -114,11 +136,15 @@ export default function ProjectMap(props: Props) {
   }, [basemap]);
 
   const lineClickHandlerRef = useRef<((e: MapLayerMouseEvent) => void) | null>(null);
+  const extrusionClickHandlerRef = useRef<((e: MapLayerMouseEvent) => void) | null>(null);
   const pointClickHandlerRef = useRef<((e: MapLayerMouseEvent) => void) | null>(null);
   const vertexDownHandlerRef = useRef<((e: MapLayerMouseEvent) => void) | null>(null);
 
   function addSourcesAndLayers(map: MLMap) {
     const boundaryVisibility = showPropertyBoundariesRef.current ? "visible" : "none";
+    const extrude = extrudeFencesRef.current;
+    const lineVisibility = extrude ? "none" : "visible";
+    const extrusionVisibility = extrude ? "visible" : "none";
 
     map.addSource("property-boundaries", {
       type: "geojson",
@@ -138,7 +164,7 @@ export default function ProjectMap(props: Props) {
           "GL20", OWNER_COLORS.GL20,
           "#64748b",
         ],
-        "fill-opacity": 0.18,
+        "fill-opacity": 0.12,
       },
     });
     map.addLayer({
@@ -155,8 +181,8 @@ export default function ProjectMap(props: Props) {
           "GL20", OWNER_COLORS.GL20,
           "#64748b",
         ],
-        "line-width": 2.5,
-        "line-opacity": 0.9,
+        "line-width": 1.75,
+        "line-opacity": 0.55,
       },
     });
     map.addLayer({
@@ -166,7 +192,7 @@ export default function ProjectMap(props: Props) {
       layout: {
         visibility: boundaryVisibility,
         "text-field": ["concat", ["get", "address"], "\n", ["get", "matrikkelNr"]],
-        "text-size": 11,
+        "text-size": 15,
         "text-font": ["Noto Sans Regular"],
         "text-anchor": "center",
         "text-allow-overlap": false,
@@ -189,6 +215,7 @@ export default function ProjectMap(props: Props) {
       type: "line",
       source: "features",
       filter: ["==", ["get", "_geomType"], "line"],
+      layout: { visibility: lineVisibility },
       paint: {
         "line-color": "#dc2626",
         "line-width": ["case", ["==", ["get", "_selected"], 1], 8, 6],
@@ -199,6 +226,31 @@ export default function ProjectMap(props: Props) {
           ["==", ["get", "_dashed"], 2], ["literal", [1, 2]],
           ["literal", [1, 0]],
         ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number[]>,
+      },
+    });
+
+    map.addSource("features-extruded", {
+      type: "geojson",
+      data: buildExtrudedFenceGeoJson(featuresRef.current, selectedIdRef.current),
+      promoteId: "id",
+    });
+    map.addLayer({
+      id: "features-extrusion",
+      type: "fill-extrusion",
+      source: "features-extruded",
+      layout: { visibility: extrusionVisibility },
+      paint: {
+        "fill-extrusion-color": [
+          "case",
+          ["==", ["get", "_muted"], 1],
+          "#fca5a5",
+          ["==", ["get", "_selected"], 1],
+          "#b91c1c",
+          "#dc2626",
+        ],
+        "fill-extrusion-height": ["get", "_height"],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-opacity": 0.9,
       },
     });
 
@@ -268,8 +320,7 @@ export default function ProjectMap(props: Props) {
   }
 
   function attachLayerHandlers(map: MLMap) {
-    if (lineClickHandlerRef.current) map.off("click", "features-line", lineClickHandlerRef.current);
-    lineClickHandlerRef.current = (e) => {
+    function selectFromLayerEvent(e: MapLayerMouseEvent) {
       if (drawingRef.current.tool === "line") return;
       if (dragVertexRef.current) return;
       const id = pickFeatureId(e.features, selectedIdRef.current);
@@ -278,22 +329,24 @@ export default function ProjectMap(props: Props) {
       const feature = featuresRef.current.find((x) => x.id === id);
       if (feature) showFeaturePopup(map, notePopupRef, feature, [e.lngLat.lng, e.lngLat.lat]);
       onSelectRef.current(id);
-    };
+    }
+
+    if (lineClickHandlerRef.current) map.off("click", "features-line", lineClickHandlerRef.current);
+    lineClickHandlerRef.current = selectFromLayerEvent;
     map.on("click", "features-line", lineClickHandlerRef.current);
     map.on("mouseenter", "features-line", () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", "features-line", () => (map.getCanvas().style.cursor = ""));
 
+    if (extrusionClickHandlerRef.current) {
+      map.off("click", "features-extrusion", extrusionClickHandlerRef.current);
+    }
+    extrusionClickHandlerRef.current = selectFromLayerEvent;
+    map.on("click", "features-extrusion", extrusionClickHandlerRef.current);
+    map.on("mouseenter", "features-extrusion", () => (map.getCanvas().style.cursor = "pointer"));
+    map.on("mouseleave", "features-extrusion", () => (map.getCanvas().style.cursor = ""));
+
     if (pointClickHandlerRef.current) map.off("click", "features-point", pointClickHandlerRef.current);
-    pointClickHandlerRef.current = (e) => {
-      if (drawingRef.current.tool === "line") return;
-      if (dragVertexRef.current) return;
-      const id = pickFeatureId(e.features, selectedIdRef.current);
-      if (id == null) return;
-      e.preventDefault();
-      const feature = featuresRef.current.find((x) => x.id === id);
-      if (feature) showFeaturePopup(map, notePopupRef, feature, [e.lngLat.lng, e.lngLat.lat]);
-      onSelectRef.current(id);
-    };
+    pointClickHandlerRef.current = selectFromLayerEvent;
     map.on("click", "features-point", pointClickHandlerRef.current);
     map.on("mouseenter", "features-point", () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", "features-point", () => (map.getCanvas().style.cursor = ""));
@@ -304,7 +357,7 @@ export default function ProjectMap(props: Props) {
       if (featureId == null) return;
       // Prefer selecting another segment/point under the cursor over starting a vertex drag
       const overlapping = map.queryRenderedFeatures(e.point, {
-        layers: ["features-line", "features-point"],
+        layers: ["features-line", "features-extrusion", "features-point"],
       });
       const other = overlapping.find((f) => featureEventId(f) !== featureId);
       if (other) return;
@@ -458,6 +511,8 @@ export default function ProjectMap(props: Props) {
     if (!map || !ready) return;
     const src = map.getSource("features") as maplibregl.GeoJSONSource | undefined;
     src?.setData(buildMapGeoJson(features, selectedId));
+    const extruded = map.getSource("features-extruded") as maplibregl.GeoJSONSource | undefined;
+    extruded?.setData(buildExtrudedFenceGeoJson(features, selectedId));
     const labels = map.getSource("feature-labels") as maplibregl.GeoJSONSource | undefined;
     labels?.setData(buildLabelGeoJson(features));
   }, [features, selectedId, ready]);
@@ -481,6 +536,17 @@ export default function ProjectMap(props: Props) {
       if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", visibility);
     }
   }, [showPropertyBoundaries, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    if (map.getLayer("features-line")) {
+      map.setLayoutProperty("features-line", "visibility", extrudeFences ? "none" : "visible");
+    }
+    if (map.getLayer("features-extrusion")) {
+      map.setLayoutProperty("features-extrusion", "visibility", extrudeFences ? "visible" : "none");
+    }
+  }, [extrudeFences, ready]);
 
   useEffect(() => {
     const map = mapRef.current;

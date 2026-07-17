@@ -58,10 +58,13 @@ export const BASEMAPS: Record<BasemapId, { label: string; style: StyleSpecificat
   },
 };
 
-/** Colour palette per responsible property. */
+/**
+ * Colour palette per responsible property.
+ * Cool tones only — warm amber/orange clashes with the red fence stroke.
+ */
 export const OWNER_COLORS: Record<string, string> = {
   GL16: "#0f766e", // teal
-  GL18: "#b45309", // amber
+  GL18: "#1d4ed8", // blue
   GL20: "#6d28d9", // violet
   Delt: "#334155", // slate
 };

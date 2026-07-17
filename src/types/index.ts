@@ -58,7 +58,14 @@ export interface ProjectConfig {
   status: string;
   lastUpdated: string;
   location: string;
-  map: { center: [number, number]; zoom: number; minZoom: number; maxZoom: number };
+  map: {
+    center: [number, number];
+    zoom: number;
+    minZoom: number;
+    maxZoom: number;
+    pitch?: number;
+    bearing?: number;
+  };
   properties?: ProjectProperty[];
   disclaimer: string;
 }
