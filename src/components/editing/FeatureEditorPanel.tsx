@@ -1,8 +1,6 @@
-import { useRef, useState } from "react";
 import type { EditableFeature } from "@/types";
 import { calculatedLengthMetres, formatMetres } from "@/lib/measurements";
 import { isLineFeature, isPointFeature } from "@/lib/featureHelpers";
-import { validateGeoJsonImport } from "@/lib/geojson";
 
 interface Props {
   tool: "line" | "point" | null;
@@ -16,10 +14,6 @@ interface Props {
   onRedo: () => void;
   onUpdate: (id: string, patch: Record<string, unknown>) => void;
   onDeselect: () => void;
-  onExport: () => void;
-  onImport: (features: EditableFeature[]) => void;
-  onResetToStatic: () => void;
-  features: EditableFeature[];
 }
 
 const OWNER_OPTIONS = ["GL16", "GL18", "GL20", "Delt"];
@@ -39,30 +33,6 @@ const CATEGORY_OPTIONS = [
 ];
 
 export function FeatureEditorPanel(p: Props) {
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [importErr, setImportErr] = useState<string | null>(null);
-  const [showImportConfirm, setShowImportConfirm] = useState(false);
-  const [pendingImport, setPendingImport] = useState<EditableFeature[] | null>(null);
-
-  function handleImportFile(file: File) {
-    file.text().then((text) => {
-      const res = validateGeoJsonImport(text);
-      if (!res.ok) {
-        setImportErr(res.error ?? "Ugyldig fil");
-        return;
-      }
-      setImportErr(null);
-      setPendingImport(res.features);
-      setShowImportConfirm(true);
-    });
-  }
-
-  function confirmImport() {
-    if (pendingImport) p.onImport(pendingImport);
-    setPendingImport(null);
-    setShowImportConfirm(false);
-  }
-
   return (
     <div className="flex flex-col gap-4">
       <section className="rounded-lg border border-slate-200 bg-white p-4">
@@ -97,47 +67,6 @@ export function FeatureEditorPanel(p: Props) {
           Velg et objekt i listen eller på kartet for å redigere egenskaper.
         </section>
       )}
-
-      <section className="rounded-lg border border-slate-200 bg-white p-4">
-        <h3 className="text-sm font-semibold text-slate-900">Eksport / import</h3>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <SmallBtn onClick={p.onExport} disabled={p.features.length === 0}>
-            Eksporter GeoJSON
-          </SmallBtn>
-          <SmallBtn onClick={() => fileRef.current?.click()}>Importer GeoJSON</SmallBtn>
-          <SmallBtn onClick={p.onResetToStatic}>Tilbakestill til original</SmallBtn>
-        </div>
-        <input
-          ref={fileRef}
-          type="file"
-          accept=".geojson,application/geo+json,application/json"
-          className="hidden"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) handleImportFile(f);
-            e.target.value = "";
-          }}
-        />
-        {importErr && <p className="mt-2 text-xs text-rose-600">Import feilet: {importErr}</p>}
-        {showImportConfirm && pendingImport && (
-          <div className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm">
-            <p className="text-amber-900">
-              Erstatte alle {p.features.length} objekter med {pendingImport.length} importerte?
-            </p>
-            <div className="mt-2 flex gap-2">
-              <button onClick={confirmImport} className="rounded-md bg-amber-700 px-3 py-1 text-xs font-medium text-white hover:bg-amber-800">
-                Erstatt alt
-              </button>
-              <button onClick={() => { setShowImportConfirm(false); setPendingImport(null); }} className="rounded-md border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-white">
-                Avbryt
-              </button>
-            </div>
-          </div>
-        )}
-        <p className="mt-2 text-[11px] text-slate-500">
-          Eksporter redigert tilstand som GeoJSON. Last opp filen i repoet for å gjøre endringene permanente.
-        </p>
-      </section>
     </div>
   );
 }
@@ -258,10 +187,6 @@ function ToolBtn({ children, onClick, active, disabled }: { children: React.Reac
       {children}
     </button>
   );
-}
-
-function SmallBtn(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button {...props} className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40" />;
 }
 
 const inputCls = "w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm";

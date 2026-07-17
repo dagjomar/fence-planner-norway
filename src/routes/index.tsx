@@ -1,20 +1,19 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStaticJson } from "@/hooks/useStaticJson";
 import { useEditableFeatures } from "@/hooks/useEditableFeatures";
 import type {
   AnnotationCollection,
+  EditableFeature,
   FenceCollection,
-  ProductInfo,
   ProjectConfig,
 } from "@/types";
 import type { BasemapId } from "@/lib/mapConfig";
 import { BasemapSwitcher } from "@/components/map/MapControls";
 import { FeatureListPanel } from "@/components/editing/FeatureListPanel";
 import { FeatureEditorPanel } from "@/components/editing/FeatureEditorPanel";
-import { ProductCard } from "@/components/project/ProductCard";
 import { createLineFeature, createPointFeature } from "@/lib/featureHelpers";
-import { downloadGeoJson, featuresToExport, todayIsoDate } from "@/lib/geojson";
+import { downloadGeoJson, featuresToExport, todayIsoDate, validateGeoJsonImport } from "@/lib/geojson";
 
 const ProjectMap = lazy(() => import("@/components/map/ProjectMap"));
 
@@ -34,7 +33,6 @@ function Home() {
   const project = useStaticJson<ProjectConfig>(withBase("/data/project.json"));
   const fences = useStaticJson<FenceCollection>(withBase("/data/fence-segments.geojson"));
   const annotations = useStaticJson<AnnotationCollection>(withBase("/data/annotations.geojson"));
-  const product = useStaticJson<ProductInfo>(withBase("/data/products.json"));
 
   const editable = useEditableFeatures(fences.data, annotations.data);
 
@@ -61,8 +59,8 @@ function Home() {
     history.replaceState(null, "", `#${params.toString()}`);
   }, [basemap, selectedId]);
 
-  const loading = !project.data || !fences.data || !annotations.data || !product.data || !editable.initialized;
-  const anyError = project.error || fences.error || annotations.error || product.error;
+  const loading = !project.data || !fences.data || !annotations.data || !editable.initialized;
+  const anyError = project.error || fences.error || annotations.error;
 
   const drawing = useMemo(
     () => ({
@@ -104,14 +102,14 @@ function Home() {
         <div>
           <h1 className="text-lg font-semibold">Kunne ikke laste prosjektdata</h1>
           <p className="mt-2 text-sm text-slate-600">
-            {String(project.error ?? fences.error ?? annotations.error ?? product.error)}
+            {String(project.error ?? fences.error ?? annotations.error)}
           </p>
         </div>
       </div>
     );
   }
 
-  if (loading || !project.data || !fences.data || !annotations.data || !product.data) {
+  if (loading || !project.data || !fences.data || !annotations.data) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-sm text-slate-500">Laster prosjektdata …</div>
@@ -123,8 +121,17 @@ function Home() {
     <div className="flex h-screen flex-col bg-slate-50 text-slate-900">
       <Header
         project={project.data}
+        featureCount={editable.features.length}
         onPrint={() => window.print()}
         onExport={exportState}
+        onImport={(fs) => {
+          editable.replaceAll(fs);
+          setSelectedId(null);
+        }}
+        onResetToStatic={() => {
+          editable.resetToStatic();
+          setSelectedId(null);
+        }}
         onReset={resetView}
         onTogglePanel={() => setPanelOpen((v) => !v)}
         panelOpen={panelOpen}
@@ -173,24 +180,13 @@ function Home() {
               canUndo={editable.canUndo}
               canRedo={editable.canRedo}
               selectedFeature={selectedFeature}
-              features={editable.features}
               onTool={setDrawTool}
               onSnap={setSnap}
               onUndo={editable.undo}
               onRedo={editable.redo}
               onUpdate={editable.updateProperties}
               onDeselect={() => setSelectedId(null)}
-              onExport={exportState}
-              onImport={(fs) => {
-                editable.replaceAll(fs);
-                setSelectedId(null);
-              }}
-              onResetToStatic={() => {
-                editable.resetToStatic();
-                setSelectedId(null);
-              }}
             />
-            <ProductCard product={product.data} />
             <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900">
               {project.data.disclaimer}
             </p>
@@ -203,48 +199,126 @@ function Home() {
 
 function Header({
   project,
+  featureCount,
   onPrint,
   onExport,
+  onImport,
+  onResetToStatic,
   onReset,
   onTogglePanel,
   panelOpen,
 }: {
   project: ProjectConfig;
+  featureCount: number;
   onPrint: () => void;
   onExport: () => void;
+  onImport: (features: EditableFeature[]) => void;
+  onResetToStatic: () => void;
   onReset: () => void;
   onTogglePanel: () => void;
   panelOpen: boolean;
 }) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [importErr, setImportErr] = useState<string | null>(null);
+  const [pendingImport, setPendingImport] = useState<EditableFeature[] | null>(null);
+
+  function handleImportFile(file: File) {
+    file.text().then((text) => {
+      const res = validateGeoJsonImport(text);
+      if (!res.ok) {
+        setImportErr(res.error ?? "Ugyldig fil");
+        setPendingImport(null);
+        return;
+      }
+      setImportErr(null);
+      setPendingImport(res.features);
+    });
+  }
+
+  function confirmImport() {
+    if (pendingImport) onImport(pendingImport);
+    setPendingImport(null);
+  }
+
   return (
-    <header className="no-print flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3">
-      <div className="min-w-0">
-        <h1 className="truncate text-base font-semibold text-slate-900 sm:text-lg">{project.title}</h1>
-        <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-500">
-          <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
-            {project.status}
-          </span>
-          <span>Oppdatert {project.lastUpdated}</span>
+    <header className="no-print border-b border-slate-200 bg-white px-4 py-3">
+      <div className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-semibold text-slate-900 sm:text-lg">{project.title}</h1>
+          <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-500">
+            <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">
+              {project.status}
+            </span>
+            <span>Oppdatert {project.lastUpdated}</span>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          <HeaderBtn onClick={onPrint}>Skriv ut</HeaderBtn>
+          <HeaderBtn onClick={onExport} disabled={featureCount === 0}>
+            Eksporter GeoJSON
+          </HeaderBtn>
+          <HeaderBtn onClick={() => fileRef.current?.click()}>Importer GeoJSON</HeaderBtn>
+          <HeaderBtn onClick={onResetToStatic}>Tilbakestill til original</HeaderBtn>
+          <HeaderBtn onClick={onReset}>Nullstill visning</HeaderBtn>
+          <HeaderBtn onClick={onTogglePanel} ariaLabel="Vis eller skjul panel">
+            {panelOpen ? "Skjul panel" : "Vis panel"}
+          </HeaderBtn>
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".geojson,application/geo+json,application/json"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) handleImportFile(f);
+              e.target.value = "";
+            }}
+          />
         </div>
       </div>
-      <div className="flex items-center gap-1.5">
-        <HeaderBtn onClick={onPrint}>Skriv ut</HeaderBtn>
-        <HeaderBtn onClick={onExport}>Eksporter</HeaderBtn>
-        <HeaderBtn onClick={onReset}>Nullstill visning</HeaderBtn>
-        <HeaderBtn onClick={onTogglePanel} ariaLabel="Vis eller skjul panel">
-          {panelOpen ? "Skjul panel" : "Vis panel"}
-        </HeaderBtn>
-      </div>
+      {importErr && (
+        <p className="mt-2 text-xs text-rose-600">Import feilet: {importErr}</p>
+      )}
+      {pendingImport && (
+        <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm">
+          <p className="text-amber-900">
+            Erstatte alle {featureCount} objekter med {pendingImport.length} importerte?
+          </p>
+          <button
+            onClick={confirmImport}
+            className="rounded-md bg-amber-700 px-3 py-1 text-xs font-medium text-white hover:bg-amber-800"
+          >
+            Erstatt alt
+          </button>
+          <button
+            onClick={() => setPendingImport(null)}
+            className="rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Avbryt
+          </button>
+        </div>
+      )}
     </header>
   );
 }
 
-function HeaderBtn({ children, onClick, ariaLabel }: { children: React.ReactNode; onClick: () => void; ariaLabel?: string }) {
+function HeaderBtn({
+  children,
+  onClick,
+  ariaLabel,
+  disabled,
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  ariaLabel?: string;
+  disabled?: boolean;
+}) {
   return (
     <button
       onClick={onClick}
       aria-label={ariaLabel}
-      className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+      disabled={disabled}
+      className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40"
     >
       {children}
     </button>
