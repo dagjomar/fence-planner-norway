@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "note": "Prioritert for norsktalende. Fremre rundede vokaler (eu, uu) er nedprioritert med vilje – norsk ø og y dekker dem allerede, mens engelsktalende må bruke uker på dem.",
+  "sounds": [
+    {
+      "id": "g",
+      "label": "Hard g og ch",
+      "unit": 1,
+      "priority": "høy",
+      "spellings": ["g", "ch"],
+      "description": "En skrapende friksjonslyd bak i halsen, omtrent som å kremte forsiktig. Finnes ikke i norsk. Nord i Nederland er den hard og hørbar, i sør (Brabant, Limburg) mykere – begge er korrekt.",
+      "norwegianTip": "Nærmeste utgangspunkt er en ustemt, skrapende skarre-r som i bergensk eller sørlandsk. Har du den lyden i øret, ligger du foran en engelsktalende. Start fra norsk «kk» i «ekko» og la lyden fortsette som en kontinuerlig hvesing i stedet for å stoppe.",
+      "commonError": "Å uttale den som norsk g i «gå». Det gjør ordet uforståelig.",
+      "words": ["goed", "gaan", "graag", "gezellig", "lachen", "acht", "nacht", "gracht"],
+      "minimalPairs": [
+        { "a": "gaan", "b": "kaan", "note": "skrapelyd mot hard k" },
+        { "a": "lachen", "b": "laken", "note": "ch mot k" }
+      ],
+      "tongueTwister": {
+        "nl": "Achtentachtig prachtige grachten",
+        "no": "Åttiåtte praktfulle kanaler",
+        "note": "Den klassiske testen. Klarer du denne, klarer du lyden."
+      }
+    },
+    {
+      "id": "ui",
+      "label": "Diftongen ui",
+      "unit": 2,
+      "priority": "høy",
+      "spellings": ["ui"],
+      "description": "Regnes gjennomgående som den vanskeligste lyden i nederlandsk. Den glir fra en åpen, litt rundet vokal mot en fremre rundet u – leppene rundes og tungen flyttes framover samtidig.",
+      "norwegianTip": "Start på norsk «ø» som i «øl» og gli mot norsk «y» mens du strammer leppene. Det er bevegelsen mellom de to som er lyden. Norsk har begge endepunktene, bare ikke glidningen.",
+      "commonError": "Å si «au» eller «øy». Begge to høres tydelig feil ut for nederlandske ører.",
+      "words": ["huis", "uit", "tuin", "buiten", "duim", "bruin", "muis", "vuil"],
+      "minimalPairs": [
+        { "a": "huis", "b": "haus", "note": "ui mot au – ikke samme lyd" },
+        { "a": "uit", "b": "out", "note": "den vanligste feilen" }
+      ],
+      "tongueTwister": {
+        "nl": "Het huis heeft een tuin met bruine struiken",
+        "no": "Huset har en hage med brune busker"
+      }
+    },
+    {
+      "id": "ij",
+      "label": "ij og ei",
+      "unit": 3,
+      "priority": "høy",
+      "spellings": ["ij", "ei"],
+      "description": "De to skrivemåtene uttales helt likt. Nederlandske barn lærer dem som «korte ei» og «lange ij». Lyden ligger mellom norsk «ei» og «æi», men er kortere og strammere enn begge.",
+      "norwegianTip": "Du kommer nær med norsk «ei», men nederlandsk starter høyere i munnen og er merkbart kortere. Klipp lengden og løft startpunktet.",
+      "commonError": "Å dra den ut som norsk «ei» i «hei». Det er den vanligste norske aksentmarkøren i nederlandsk.",
+      "words": ["mijn", "wijn", "tijd", "klein", "trein", "vijf", "prijs", "reis"],
+      "minimalPairs": [
+        { "a": "mijn", "b": "maan", "note": "diftong mot lang a" },
+        { "a": "klein", "b": "kleen", "note": "diftong mot lang e" }
+      ],
+      "tongueTwister": {
+        "nl": "Mijn kleine trein rijdt altijd op tijd",
+        "no": "Mitt lille tog går alltid presis"
+      }
+    },
+    {
+      "id": "sch",
+      "label": "Klyngen sch",
+      "unit": 1,
+      "priority": "middels",
+      "spellings": ["sch"],
+      "description": "En s etterfulgt av skrapelyden. To lyder rett etter hverandre, ikke én. Merk at endelsen «-isch» er unntaket – den uttales bare «-is».",
+      "norwegianTip": "Lær den harde g-en først. Når den sitter, er sch bare s + g. Ikke bruk norsk «skj»-lyd.",
+      "commonError": "Å uttale sch som norsk «skj» eller engelsk «sk».",
+      "words": ["school", "schip", "schoen", "misschien", "Scheveningen"],
+      "minimalPairs": [
+        { "a": "school", "b": "skool", "note": "sch mot sk" }
+      ],
+      "tongueTwister": {
+        "nl": "De schooljuf schrijft op het schoolbord",
+        "no": "Lærerinnen skriver på tavlen"
+      }
+    },
+    {
+      "id": "eindklank",
+      "label": "Ustemte sluttlyder",
+      "unit": 1,
+      "priority": "middels",
+      "spellings": ["-d", "-b", "-v", "-z"],
+      "description": "Stemte konsonanter blir ustemte til slutt i ord. «hond» uttales «hont», «heb» blir «hep», «huis» har ustemt s.",
+      "norwegianTip": "Norsk gjør ikke dette systematisk, så det må læres bevisst. Regelen er enkel og unntaksfri, men du må huske å bruke den – uttal ordet slik det høres ut, ikke slik det skrives.",
+      "commonError": "Å uttale «hond» med tydelig d til slutt.",
+      "words": ["hond", "heb", "goed", "brood", "avond", "hij wordt"],
+      "minimalPairs": [
+        { "a": "hond", "b": "honden", "note": "ustemt t alene, stemt d i flertall" },
+        { "a": "goed", "b": "goede", "note": "samme mønster" }
+      ],
+      "tongueTwister": {
+        "nl": "De hond heeft goed brood gehad",
+        "no": "Hunden har fått godt brød"
+      }
+    },
+    {
+      "id": "eu-uu",
+      "label": "eu og uu",
+      "unit": 1,
+      "priority": "lav",
+      "spellings": ["eu", "uu", "u"],
+      "description": "Fremre rundede vokaler. For engelsktalende er dette blant de vanskeligste lydene i språket, siden engelsk mangler dem helt.",
+      "norwegianTip": "Dette er gratis for deg. «uu» er praktisk talt norsk lang y, «eu» er praktisk talt norsk ø. Bruk fem minutter på å bekrefte at det stemmer, og bruk resten av tiden på ui i stedet.",
+      "commonError": "Ingen typisk norsk feil her.",
+      "words": ["deur", "neus", "keuken", "uur", "muur", "duur", "natuurlijk"],
+      "minimalPairs": [
+        { "a": "deur", "b": "duur", "note": "eu mot uu – ø mot y på norsk" }
+      ],
+      "tongueTwister": {
+        "nl": "De kleur van de deur in de keuken",
+        "no": "Fargen på døren i kjøkkenet"
+      }
+    },
+    {
+      "id": "oe",
+      "label": "oe",
+      "unit": 1,
+      "priority": "lav",
+      "spellings": ["oe"],
+      "description": "Uttales som norsk «u» i «bur». Skrivemåten lurer nordmenn til å si «o».",
+      "norwegianTip": "Les «oe» som norsk u, hver gang, uten unntak. «boek» = «buk», «goed» = «ghut», «hoe» = «hu».",
+      "commonError": "Å si «o» fordi det står en o i skrivemåten.",
+      "words": ["boek", "goed", "hoe", "moeder", "doen", "woensdag"],
+      "minimalPairs": [
+        { "a": "boek", "b": "bok", "note": "oe mot o" }
+      ],
+      "tongueTwister": {
+        "nl": "Hoe goed doet moeder dat boek",
+        "no": "Så godt mor gjør den boken"
+      }
+    }
+  ]
+}

@@ -9,8 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as NederlandskRouteImport } from './routes/nederlandsk'
 import { Route as IndexRouteImport } from './routes/index'
 
+const NederlandskRoute = NederlandskRouteImport.update({
+  id: '/nederlandsk',
+  path: '/nederlandsk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +25,39 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/nederlandsk': typeof NederlandskRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/nederlandsk': typeof NederlandskRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/nederlandsk': typeof NederlandskRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/nederlandsk'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/nederlandsk'
+  id: '__root__' | '/' | '/nederlandsk'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NederlandskRoute: typeof NederlandskRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/nederlandsk': {
+      id: '/nederlandsk'
+      path: '/nederlandsk'
+      fullPath: '/nederlandsk'
+      preLoaderRoute: typeof NederlandskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NederlandskRoute: NederlandskRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
