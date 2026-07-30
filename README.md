@@ -154,11 +154,25 @@ indekseres på målspråket alene.
 
 ## Publisering
 
-Appen er statisk og kan serveres fra hva som helst. For en understi, som
-GitHub Pages på `/<repo>/`:
+Appen er statisk og kan serveres fra hva som helst. Poenget med å publisere den
+er å slippe å starte en utviklingsserver hver morgen — en daglig vane er lettere
+å holde fra mobilen.
+
+`.github/workflows/deploy.yml` ruller ut til GitHub Pages ved hver push til
+`main`, etter at testene har passert. Slå på Pages under **Settings → Pages →
+Source: GitHub Actions** første gang. Merk at Pages fra et privat repo krever et
+betalt GitHub-abonnement; på gratisplanen må repoet være offentlig.
+
+Skal du publisere et annet sted, er det bare én ting å passe på: Pages serverer
+fra en understi, og bygget må vite om den.
 
 ```bash
 BASE_PATH=/<repo>/ npm run build
 ```
 
-Datafilene hentes via `import.meta.env.BASE_URL`, så de følger med.
+Både ressursene og datafilene under `public/` hentes via
+`import.meta.env.BASE_URL`, så de følger prefikset. Uten det laster siden, men
+kortstokken kommer aldri.
+
+Fremgangen ligger i `localStorage` og følger nettleseren, ikke kontoen din.
+Bytter du mellom mobil og maskin, bruk eksport og import under Innstillinger.
