@@ -10,6 +10,10 @@ lesing og ordstilling, men nesten ingenting på uttale.
 Ingen backend, ingen innlogging. All fremgang ligger i `localStorage`, alt
 innhold i redigerbare JSON-filer.
 
+Første versjon er bare nederlandsk. Repoet er navngitt bredere med vilje, og
+[hva som skal til for å legge til flere språk](#hvis-du-vil-legge-til-flere-språk-senere)
+står lenger ned.
+
 ## Kom i gang
 
 ```bash
@@ -121,6 +125,32 @@ virker i både Cursor og Claude Code:
   ting, og bygger alltid bro fra norsk.
 - **`nederlandsk-kortstokk`** — legger til og retter kort direkte i
   `deck.json` i riktig format.
+
+## Hvis du vil legge til flere språk senere
+
+Denne første versjonen er bevisst bare nederlandsk. Ingenting er bygget for å
+være flerspråklig ennå, men motoren er det allerede uten at det var et mål:
+`scheduler.ts`, `progress.ts`, `chart.ts`, `format.ts`, `tabs.ts` og `types.ts`
+inneholder ingen spor av nederlandsk. Planleggeren teller kort og dager, ikke
+ord.
+
+Det som må røres er avgrenset til tre moduler pluss tekst og innhold:
+
+| Hva                              | Hvor                                                    |
+| -------------------------------- | ------------------------------------------------------- |
+| Talespråk og stemmesøk (`nl-NL`) | `src/lib/dutch/speech.ts`                               |
+| Sti til datafilene               | `src/lib/dutch/paths.ts`                                |
+| Nøkkel i localStorage            | `src/lib/dutch/storage.ts`                              |
+| Innholdet                        | `public/data/nederlandsk/`                              |
+| Tekst i grensesnittet            | `App.tsx` og komponentene under `src/components/dutch/` |
+
+Én ting er verdt å vite på forhånd, fordi den bryter det opplagte oppsettet:
+**uttaledelen hører til et språkpar, ikke til et språk.** Innholdet i
+`pronunciation.json` er valgt ut fra hva som er vanskelig _for en norsktalende_ —
+og hva som er gratis, som `eu` og `uu`. De samme drillene ville vært feil for en
+engelsktalende som lærer nederlandsk. Skal repoet støtte flere språk, må uttale
+indekseres på par (fra-språk, til-språk), mens kortstokk og grammatikk kan
+indekseres på målspråket alene.
 
 ## Publisering
 
