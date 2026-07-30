@@ -1,0 +1,3537 @@
+{
+  "version": 1,
+  "source": "nb",
+  "target": "nl",
+  "description": "Kjernekortstokk for sterk turist-nederlandsk. Prioritert etter talespråkfrekvens og reisescenarioer, ikke etter et A1-pensum.",
+  "items": [
+    {
+      "id": "hi-001",
+      "nl": "Hallo",
+      "no": "Hei",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-002",
+      "nl": "Hoi",
+      "no": "Hei (uformelt)",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Brukes mellom folk på samme alder eller yngre. Trygt i kafé, mindre i bank."
+    },
+    {
+      "id": "hi-003",
+      "nl": "Goedemorgen",
+      "no": "God morgen",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "hint": "goe-de-MOR-ge – begge g-ene er skrapelyd"
+    },
+    {
+      "id": "hi-004",
+      "nl": "Goedemiddag",
+      "no": "God ettermiddag",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Fra ca. kl. 12 til 18."
+    },
+    {
+      "id": "hi-005",
+      "nl": "Goedenavond",
+      "no": "God kveld",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-006",
+      "nl": "Goedenacht",
+      "no": "God natt",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-007",
+      "nl": "Goedendag",
+      "no": "God dag",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Nøytral og alltid trygg hvis du er usikker på tidspunktet."
+    },
+    {
+      "id": "hi-008",
+      "nl": "Dag!",
+      "no": "Hei! / Ha det!",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Fungerer både som hilsen og avskjed."
+    },
+    {
+      "id": "hi-009",
+      "nl": "Doei!",
+      "no": "Ha det! (uformelt)",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "hint": "duuj – rimer omtrent på norsk «hoi»"
+    },
+    {
+      "id": "hi-010",
+      "nl": "Tot ziens",
+      "no": "På gjensyn",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-011",
+      "nl": "Tot morgen",
+      "no": "Vi ses i morgen",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-012",
+      "nl": "Tot straks",
+      "no": "Vi ses snart",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-013",
+      "nl": "Hoe gaat het?",
+      "no": "Hvordan går det?",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "hint": "hoe = «hu», ikke «håe»"
+    },
+    {
+      "id": "hi-014",
+      "nl": "Hoe gaat het met u?",
+      "no": "Hvordan går det med deg? (høflig)",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-015",
+      "nl": "Goed, dank je. En met jou?",
+      "no": "Bra, takk. Og med deg?",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-016",
+      "nl": "Prima",
+      "no": "Helt fint",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "hi-017",
+      "nl": "Het gaat wel",
+      "no": "Det går greit",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Litt lunkent – nederlendere hører nyansen."
+    },
+    {
+      "id": "hi-018",
+      "nl": "Welkom",
+      "no": "Velkommen",
+      "unit": 1,
+      "scenario": "hilsen",
+      "kind": "word",
+      "mode": "receptive"
+    },
+
+    {
+      "id": "ho-001",
+      "nl": "Alstublieft",
+      "no": "Vær så snill / vær så god (høflig)",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Brukes både når du ber om noe og når du rekker noe til noen. Bruk denne mot fremmede."
+    },
+    {
+      "id": "ho-002",
+      "nl": "Alsjeblieft",
+      "no": "Vær så snill / vær så god (uformelt)",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-003",
+      "nl": "Dank u wel",
+      "no": "Tusen takk (høflig)",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-004",
+      "nl": "Dank je wel",
+      "no": "Tusen takk (uformelt)",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-005",
+      "nl": "Bedankt",
+      "no": "Takk",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-006",
+      "nl": "Graag gedaan",
+      "no": "Bare hyggelig",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive",
+      "hint": "ghraakh ge-DAAN – to skrapelyder"
+    },
+    {
+      "id": "ho-007",
+      "nl": "Sorry",
+      "no": "Unnskyld",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Fullt akseptabelt nederlandsk. Brukes hele tiden."
+    },
+    {
+      "id": "ho-008",
+      "nl": "Pardon",
+      "no": "Unnskyld (for å komme forbi)",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-009",
+      "nl": "Neem me niet kwalijk",
+      "no": "Unnskyld meg (formelt)",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-010",
+      "nl": "Geen probleem",
+      "no": "Ingen problem",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-011",
+      "nl": "Ja",
+      "no": "Ja",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-012",
+      "nl": "Nee",
+      "no": "Nei",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-013",
+      "nl": "Ja, graag",
+      "no": "Ja takk",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-014",
+      "nl": "Nee, dank u",
+      "no": "Nei takk",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-015",
+      "nl": "Misschien",
+      "no": "Kanskje",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive",
+      "hint": "mi-SGHIEN – sch er s + skrapelyd"
+    },
+    {
+      "id": "ho-016",
+      "nl": "Fijne dag nog!",
+      "no": "Ha en fin dag videre!",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ho-017",
+      "nl": "Succes!",
+      "no": "Lykke til!",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive",
+      "hint": "suk-SES"
+    },
+    {
+      "id": "ho-018",
+      "nl": "Gefeliciteerd",
+      "no": "Gratulerer",
+      "unit": 1,
+      "scenario": "hoflighet",
+      "kind": "word",
+      "mode": "productive"
+    },
+
+    {
+      "id": "re-001",
+      "nl": "Spreekt u Engels?",
+      "no": "Snakker du engelsk?",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Svaret er nesten alltid ja. Poenget er å spørre på nederlandsk først."
+    },
+    {
+      "id": "re-002",
+      "nl": "Ik spreek een beetje Nederlands",
+      "no": "Jeg snakker litt nederlandsk",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Den mest nyttige setningen du lærer. Setter forventningene og gjør folk tålmodige."
+    },
+    {
+      "id": "re-003",
+      "nl": "Ik begrijp het niet",
+      "no": "Jeg forstår det ikke",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-004",
+      "nl": "Sorry, ik versta u niet",
+      "no": "Beklager, jeg oppfatter ikke hva du sier",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«verstaan» = høre/oppfatte lydene, «begrijpen» = forstå meningen."
+    },
+    {
+      "id": "re-005",
+      "nl": "Kunt u dat herhalen?",
+      "no": "Kan du gjenta det?",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-006",
+      "nl": "Kunt u langzamer praten?",
+      "no": "Kan du snakke saktere?",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-007",
+      "nl": "Wat betekent dat?",
+      "no": "Hva betyr det?",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-008",
+      "nl": "Hoe zeg je dat in het Nederlands?",
+      "no": "Hvordan sier man det på nederlandsk?",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-009",
+      "nl": "Ik weet het niet",
+      "no": "Jeg vet ikke",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-010",
+      "nl": "Kunt u mij helpen?",
+      "no": "Kan du hjelpe meg?",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-011",
+      "nl": "Sorry, mijn Nederlands is niet zo goed",
+      "no": "Beklager, nederlandsken min er ikke så god",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-012",
+      "nl": "Hoe schrijf je dat?",
+      "no": "Hvordan skriver man det?",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-013",
+      "nl": "Kunt u het opschrijven?",
+      "no": "Kan du skrive det ned?",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-014",
+      "nl": "Wat zei u?",
+      "no": "Hva sa du?",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-015",
+      "nl": "Momentje",
+      "no": "Et øyeblikk",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Diminutiv av «moment». Kjøper deg tenketid, høres helt naturlig ut."
+    },
+    {
+      "id": "re-016",
+      "nl": "Mag ik u iets vragen?",
+      "no": "Kan jeg spørre deg om noe?",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-017",
+      "nl": "Kunnen we Engels spreken?",
+      "no": "Kan vi snakke engelsk?",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-018",
+      "nl": "Ik leer Nederlands",
+      "no": "Jeg lærer nederlandsk",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Utløser nesten alltid velvilje."
+    },
+    {
+      "id": "re-019",
+      "nl": "Nog een keer, alstublieft",
+      "no": "En gang til, takk",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "re-020",
+      "nl": "Ik ben Noor",
+      "no": "Jeg er nordmann",
+      "unit": 1,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Kvinne: «Ik ben Noorse». Land: «Noorwegen»."
+    },
+
+    {
+      "id": "ta-000",
+      "nl": "nul",
+      "no": "0 – null",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-001",
+      "nl": "een",
+      "no": "1 – en",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "note": "Skrives «één» når det er tallet og ikke artikkelen «en»."
+    },
+    {
+      "id": "ta-002",
+      "nl": "twee",
+      "no": "2 – to",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-003",
+      "nl": "drie",
+      "no": "3 – tre",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-004",
+      "nl": "vier",
+      "no": "4 – fire",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "hint": "v uttales nesten som f"
+    },
+    {
+      "id": "ta-005",
+      "nl": "vijf",
+      "no": "5 – fem",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "hint": "ij-lyden, ikke norsk «ei»"
+    },
+    {
+      "id": "ta-006",
+      "nl": "zes",
+      "no": "6 – seks",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "hint": "z er stemt s, som engelsk «zoo»"
+    },
+    {
+      "id": "ta-007",
+      "nl": "zeven",
+      "no": "7 – sju",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-008",
+      "nl": "acht",
+      "no": "8 – åtte",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "hint": "akht – ch er skrapelyd"
+    },
+    {
+      "id": "ta-009",
+      "nl": "negen",
+      "no": "9 – ni",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "hint": "NEE-ghe – g er skrapelyd"
+    },
+    {
+      "id": "ta-010",
+      "nl": "tien",
+      "no": "10 – ti",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-011",
+      "nl": "elf",
+      "no": "11 – elleve",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-012",
+      "nl": "twaalf",
+      "no": "12 – tolv",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-013",
+      "nl": "dertien",
+      "no": "13 – tretten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-014",
+      "nl": "veertien",
+      "no": "14 – fjorten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-015",
+      "nl": "vijftien",
+      "no": "15 – femten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-016",
+      "nl": "zestien",
+      "no": "16 – seksten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-017",
+      "nl": "zeventien",
+      "no": "17 – sytten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-018",
+      "nl": "achttien",
+      "no": "18 – atten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-019",
+      "nl": "negentien",
+      "no": "19 – nitten",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-020",
+      "nl": "twintig",
+      "no": "20 – tjue",
+      "unit": 1,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "hint": "-tig uttales «-tekh»"
+    },
+    {
+      "id": "ta-021",
+      "nl": "eenentwintig",
+      "no": "21 – tjueen",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "note": "Enerne først, som gammelnorsk «enogtyve». 21 = «en-og-tjue»."
+    },
+    {
+      "id": "ta-030",
+      "nl": "dertig",
+      "no": "30 – tretti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-040",
+      "nl": "veertig",
+      "no": "40 – førti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-050",
+      "nl": "vijftig",
+      "no": "50 – femti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-060",
+      "nl": "zestig",
+      "no": "60 – seksti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-070",
+      "nl": "zeventig",
+      "no": "70 – sytti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-080",
+      "nl": "tachtig",
+      "no": "80 – åtti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive",
+      "note": "Uregelmessig – ikke «achttig». Verdt å pugge alene.",
+      "hint": "TAKH-tekh"
+    },
+    {
+      "id": "ta-090",
+      "nl": "negentig",
+      "no": "90 – nitti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-100",
+      "nl": "honderd",
+      "no": "100 – hundre",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-101",
+      "nl": "tweehonderd vijftig",
+      "no": "250 – to hundre og femti",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-102",
+      "nl": "duizend",
+      "no": "1000 – tusen",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "number",
+      "mode": "productive"
+    },
+    {
+      "id": "ta-103",
+      "nl": "de helft",
+      "no": "halvparten",
+      "unit": 2,
+      "scenario": "tall",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+
+    {
+      "id": "be-001",
+      "nl": "Mag ik ...?",
+      "no": "Kan jeg få ...?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Mønster 1 av 2 for all bestilling. Sett hva som helst inn på punktumene."
+    },
+    {
+      "id": "be-002",
+      "nl": "Ik wil graag ...",
+      "no": "Jeg vil gjerne ha ...",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Mønster 2 av 2. Litt mer bestemt enn «Mag ik»."
+    },
+    {
+      "id": "be-003",
+      "nl": "Mag ik een koffie, alstublieft?",
+      "no": "Kan jeg få en kaffe, takk?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-004",
+      "nl": "Een biertje, alstublieft",
+      "no": "En øl, takk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«Biertje» framfor «bier» – diminutiven er standard når du bestiller."
+    },
+    {
+      "id": "be-005",
+      "nl": "Twee koffie, graag",
+      "no": "To kaffe, takk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-006",
+      "nl": "Een tafel voor twee, alstublieft",
+      "no": "Et bord for to, takk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«tafel» = bord. Nederlandsk «bord» betyr tallerken eller skilt."
+    },
+    {
+      "id": "be-007",
+      "nl": "Mag ik de kaart?",
+      "no": "Kan jeg få menyen?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«de kaart» = menyen. «het menu» betyr oftere dagens meny."
+    },
+    {
+      "id": "be-008",
+      "nl": "Wat kunt u aanbevelen?",
+      "no": "Hva kan du anbefale?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-009",
+      "nl": "Ik ben allergisch voor noten",
+      "no": "Jeg er allergisk mot nøtter",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-010",
+      "nl": "Ik eet geen vlees",
+      "no": "Jeg spiser ikke kjøtt",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«geen» foran ubestemt substantiv – ikke «niet»."
+    },
+    {
+      "id": "be-011",
+      "nl": "Is dit vegetarisch?",
+      "no": "Er dette vegetarisk?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-012",
+      "nl": "Nog een, alstublieft",
+      "no": "En til, takk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-013",
+      "nl": "De rekening, alstublieft",
+      "no": "Regningen, takk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-014",
+      "nl": "Mag ik afrekenen?",
+      "no": "Kan jeg få betale?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-015",
+      "nl": "Kan ik pinnen?",
+      "no": "Kan jeg betale med kort?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«Pinnen» = betale med bankkort. Ordet du hører oftest i Nederland."
+    },
+    {
+      "id": "be-016",
+      "nl": "Alleen pinnen",
+      "no": "Kun kortbetaling",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "sign",
+      "mode": "receptive",
+      "note": "Svært vanlig. Merk at mange steder tar Maestro/V-Pay, men ikke kredittkort."
+    },
+    {
+      "id": "be-017",
+      "nl": "Contant",
+      "no": "Kontant",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "receptive"
+    },
+    {
+      "id": "be-018",
+      "nl": "Samen of apart?",
+      "no": "Samlet eller hver for seg?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "receptive",
+      "note": "Dette spørsmålet får du i kassen. Svar: «Samen» eller «Apart»."
+    },
+    {
+      "id": "be-019",
+      "nl": "Smakelijk!",
+      "no": "God appetitt!",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Også «Eet smakelijk». Sies til bordet før man spiser."
+    },
+    {
+      "id": "be-020",
+      "nl": "Proost!",
+      "no": "Skål!",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "be-021",
+      "nl": "Het was heerlijk",
+      "no": "Det var nydelig",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "be-022",
+      "nl": "Om mee te nemen",
+      "no": "Til å ta med",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Take away. Motsatt: «Hier opeten»."
+    },
+    {
+      "id": "be-023",
+      "nl": "Met of zonder?",
+      "no": "Med eller uten?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "receptive"
+    },
+    {
+      "id": "be-024",
+      "nl": "Wilt u er iets bij drinken?",
+      "no": "Vil du ha noe å drikke til?",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "phrase",
+      "mode": "receptive"
+    },
+
+    {
+      "id": "ma-001",
+      "nl": "het water",
+      "no": "vann",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-002",
+      "nl": "de koffie",
+      "no": "kaffe",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-003",
+      "nl": "de thee",
+      "no": "te",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-004",
+      "nl": "het bier",
+      "no": "øl",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-005",
+      "nl": "de wijn",
+      "no": "vin",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de",
+      "hint": "vein – ij-lyd"
+    },
+    {
+      "id": "ma-006",
+      "nl": "de melk",
+      "no": "melk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-007",
+      "nl": "het brood",
+      "no": "brød",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-008",
+      "nl": "de kaas",
+      "no": "ost",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-009",
+      "nl": "de vis",
+      "no": "fisk",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-010",
+      "nl": "het vlees",
+      "no": "kjøtt",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-011",
+      "nl": "de kip",
+      "no": "kylling",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-012",
+      "nl": "de groente",
+      "no": "grønnsaker",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-013",
+      "nl": "het fruit",
+      "no": "frukt",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-014",
+      "nl": "het ontbijt",
+      "no": "frokost",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-015",
+      "nl": "de lunch",
+      "no": "lunsj",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-016",
+      "nl": "het avondeten",
+      "no": "middag (kveldsmåltid)",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-017",
+      "nl": "lekker",
+      "no": "godt / deilig",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Ett av de mest brukte ordene i språket. Brukes om mat, vær, søvn – alt som er behagelig."
+    },
+    {
+      "id": "ma-018",
+      "nl": "de suiker",
+      "no": "sukker",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ma-019",
+      "nl": "het zout",
+      "no": "salt",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ma-020",
+      "nl": "het ei",
+      "no": "egg",
+      "unit": 2,
+      "scenario": "bestilling",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het",
+      "note": "Flertall: «de eieren»."
+    },
+
+    {
+      "id": "ha-001",
+      "nl": "Hoeveel kost het?",
+      "no": "Hvor mye koster det?",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ha-002",
+      "nl": "Wat kost dit?",
+      "no": "Hva koster dette?",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ha-003",
+      "nl": "Dat is te duur",
+      "no": "Det er for dyrt",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«duur» = dyr i pris. «dier» = dyret."
+    },
+    {
+      "id": "ha-004",
+      "nl": "Ik kijk alleen even",
+      "no": "Jeg bare ser meg litt om",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«even» er et småord nederlendere strør om seg med. Det mykner alt."
+    },
+    {
+      "id": "ha-005",
+      "nl": "Heeft u ...?",
+      "no": "Har du/dere ...?",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ha-006",
+      "nl": "Ik zoek ...",
+      "no": "Jeg leter etter ...",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ha-007",
+      "nl": "Mag ik een tasje?",
+      "no": "Kan jeg få en pose?",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Poser koster penger i Nederland, akkurat som hjemme."
+    },
+    {
+      "id": "ha-008",
+      "nl": "Ik neem deze",
+      "no": "Jeg tar denne",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ha-009",
+      "nl": "de winkel",
+      "no": "butikken",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ha-010",
+      "nl": "de supermarkt",
+      "no": "supermarkedet",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ha-011",
+      "nl": "de markt",
+      "no": "torget / markedet",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ha-012",
+      "nl": "de bakkerij",
+      "no": "bakeriet",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ha-013",
+      "nl": "de apotheek",
+      "no": "apoteket",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ha-014",
+      "nl": "het geld",
+      "no": "penger",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ha-015",
+      "nl": "de korting",
+      "no": "rabatten",
+      "unit": 2,
+      "scenario": "handel",
+      "kind": "word",
+      "mode": "receptive",
+      "article": "de"
+    },
+
+    {
+      "id": "ve-001",
+      "nl": "Waar is ...?",
+      "no": "Hvor er ...?",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-002",
+      "nl": "Waar is het toilet?",
+      "no": "Hvor er toalettet?",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-003",
+      "nl": "Waar is het station?",
+      "no": "Hvor er stasjonen?",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-004",
+      "nl": "Hoe kom ik bij het museum?",
+      "no": "Hvordan kommer jeg til museet?",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-005",
+      "nl": "Is het ver?",
+      "no": "Er det langt?",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-006",
+      "nl": "Is het hier in de buurt?",
+      "no": "Er det i nærheten?",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-007",
+      "nl": "Ik ben verdwaald",
+      "no": "Jeg har gått meg vill",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-008",
+      "nl": "Ga rechtdoor",
+      "no": "Gå rett fram",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-009",
+      "nl": "Ga linksaf",
+      "no": "Ta til venstre",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-010",
+      "nl": "Ga rechtsaf",
+      "no": "Ta til høyre",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-011",
+      "nl": "links",
+      "no": "venstre",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-012",
+      "nl": "rechts",
+      "no": "høyre",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-013",
+      "nl": "rechtdoor",
+      "no": "rett fram",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-014",
+      "nl": "terug",
+      "no": "tilbake",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-015",
+      "nl": "hier",
+      "no": "her",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-016",
+      "nl": "daar",
+      "no": "der",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-017",
+      "nl": "dichtbij",
+      "no": "i nærheten",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-018",
+      "nl": "ver weg",
+      "no": "langt unna",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ve-019",
+      "nl": "naast",
+      "no": "ved siden av",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-020",
+      "nl": "tegenover",
+      "no": "rett overfor",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-021",
+      "nl": "achter",
+      "no": "bak",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-022",
+      "nl": "voor",
+      "no": "foran",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "receptive"
+    },
+    {
+      "id": "ve-023",
+      "nl": "de straat",
+      "no": "gaten",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ve-024",
+      "nl": "de gracht",
+      "no": "kanalen",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de",
+      "hint": "GHRAKHT – to skrapelyder i ett ord"
+    },
+    {
+      "id": "ve-025",
+      "nl": "het plein",
+      "no": "plassen / torget",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ve-026",
+      "nl": "de brug",
+      "no": "broen",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ve-027",
+      "nl": "de hoek",
+      "no": "hjørnet",
+      "unit": 3,
+      "scenario": "vei",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+
+    {
+      "id": "rs-001",
+      "nl": "Een kaartje naar Amsterdam, alstublieft",
+      "no": "En billett til Amsterdam, takk",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-002",
+      "nl": "enkele reis",
+      "no": "enveisbillett",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-003",
+      "nl": "retour",
+      "no": "tur-retur",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-004",
+      "nl": "Hoe laat vertrekt de trein?",
+      "no": "Når går toget?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-005",
+      "nl": "Van welk spoor?",
+      "no": "Fra hvilket spor?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-006",
+      "nl": "Moet ik overstappen?",
+      "no": "Må jeg bytte?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-007",
+      "nl": "De trein heeft vertraging",
+      "no": "Toget er forsinket",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "receptive",
+      "note": "Hører du «vertraging» over høyttaleren, er noe forsinket."
+    },
+    {
+      "id": "rs-008",
+      "nl": "Stopt deze trein in Utrecht?",
+      "no": "Stopper dette toget i Utrecht?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-009",
+      "nl": "Is deze plaats vrij?",
+      "no": "Er denne plassen ledig?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-010",
+      "nl": "de trein",
+      "no": "toget",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de",
+      "hint": "trein – ij/ei-lyd, kortere enn norsk «ei»"
+    },
+    {
+      "id": "rs-011",
+      "nl": "het station",
+      "no": "stasjonen",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het",
+      "hint": "sta-SJON"
+    },
+    {
+      "id": "rs-012",
+      "nl": "het spoor",
+      "no": "sporet",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "rs-013",
+      "nl": "het perron",
+      "no": "perrongen",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "rs-014",
+      "nl": "de bus",
+      "no": "bussen",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "rs-015",
+      "nl": "de tram",
+      "no": "trikken",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "rs-016",
+      "nl": "de fiets",
+      "no": "sykkelen",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de",
+      "note": "Sentralt ord i Nederland. «fietsen» = å sykle."
+    },
+    {
+      "id": "rs-017",
+      "nl": "de auto",
+      "no": "bilen",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "rs-018",
+      "nl": "het vliegveld",
+      "no": "flyplassen",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "rs-019",
+      "nl": "de koffer",
+      "no": "kofferten",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "rs-020",
+      "nl": "het hotel",
+      "no": "hotellet",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "rs-021",
+      "nl": "Ik heb een reservering",
+      "no": "Jeg har en reservasjon",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-022",
+      "nl": "Hoe laat is het ontbijt?",
+      "no": "Når er frokosten?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "rs-023",
+      "nl": "Wat is het wifiwachtwoord?",
+      "no": "Hva er wifi-passordet?",
+      "unit": 3,
+      "scenario": "reise",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+
+    {
+      "id": "ti-001",
+      "nl": "Hoe laat is het?",
+      "no": "Hva er klokka?",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-002",
+      "nl": "Het is half drie",
+      "no": "Klokka er halv tre (14:30)",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Fungerer akkurat som på norsk: «half drie» = 14:30, ikke 15:30. Engelsktalende bommer her."
+    },
+    {
+      "id": "ti-003",
+      "nl": "kwart over twee",
+      "no": "kvart over to",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-004",
+      "nl": "kwart voor drie",
+      "no": "kvart på tre",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-005",
+      "nl": "vandaag",
+      "no": "i dag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-006",
+      "nl": "morgen",
+      "no": "i morgen",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-007",
+      "nl": "gisteren",
+      "no": "i går",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-008",
+      "nl": "vanavond",
+      "no": "i kveld",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-009",
+      "nl": "vanmiddag",
+      "no": "i ettermiddag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-010",
+      "nl": "vanochtend",
+      "no": "i morges",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-011",
+      "nl": "nu",
+      "no": "nå",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-012",
+      "nl": "straks",
+      "no": "om litt",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-013",
+      "nl": "maandag",
+      "no": "mandag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-014",
+      "nl": "dinsdag",
+      "no": "tirsdag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-015",
+      "nl": "woensdag",
+      "no": "onsdag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive",
+      "hint": "WOENS-dakh – «oe» uttales «u»"
+    },
+    {
+      "id": "ti-016",
+      "nl": "donderdag",
+      "no": "torsdag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-017",
+      "nl": "vrijdag",
+      "no": "fredag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-018",
+      "nl": "zaterdag",
+      "no": "lørdag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-019",
+      "nl": "zondag",
+      "no": "søndag",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ti-020",
+      "nl": "het weekend",
+      "no": "helgen",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "ti-021",
+      "nl": "de dag",
+      "no": "dagen",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ti-022",
+      "nl": "de week",
+      "no": "uken",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "ti-023",
+      "nl": "het uur",
+      "no": "timen",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het",
+      "hint": "uur ≈ norsk «yr» med lang y"
+    },
+    {
+      "id": "ti-024",
+      "nl": "de minuut",
+      "no": "minuttet",
+      "unit": 3,
+      "scenario": "tid",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+
+    {
+      "id": "pr-001",
+      "nl": "Ik heet ...",
+      "no": "Jeg heter ...",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-002",
+      "nl": "Mijn naam is ...",
+      "no": "Navnet mitt er ...",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-003",
+      "nl": "Hoe heet je?",
+      "no": "Hva heter du?",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-004",
+      "nl": "Aangenaam",
+      "no": "Hyggelig å møte deg",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-005",
+      "nl": "Ik kom uit Noorwegen",
+      "no": "Jeg kommer fra Norge",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-006",
+      "nl": "Ik woon in Trondheim",
+      "no": "Jeg bor i Trondheim",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-007",
+      "nl": "Ik ben hier op vakantie",
+      "no": "Jeg er her på ferie",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-008",
+      "nl": "Ik ben hier voor mijn werk",
+      "no": "Jeg er her i jobbsammenheng",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-009",
+      "nl": "Ik blijf vijf dagen",
+      "no": "Jeg blir i fem dager",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-010",
+      "nl": "Het is mijn eerste keer in Nederland",
+      "no": "Det er første gang jeg er i Nederland",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-011",
+      "nl": "Wat doe je voor werk?",
+      "no": "Hva jobber du med?",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-012",
+      "nl": "Ik werk als ...",
+      "no": "Jeg jobber som ...",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-013",
+      "nl": "Ik ben ... jaar oud",
+      "no": "Jeg er ... år gammel",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-014",
+      "nl": "Heb je kinderen?",
+      "no": "Har du barn?",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "pr-015",
+      "nl": "Ik ben getrouwd",
+      "no": "Jeg er gift",
+      "unit": 4,
+      "scenario": "presentasjon",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+
+    {
+      "id": "sm-001",
+      "nl": "Wat leuk!",
+      "no": "Så hyggelig!",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«leuk» = hyggelig/gøy. Ikke beslektet med norsk «løk»."
+    },
+    {
+      "id": "sm-002",
+      "nl": "Mooi weer, hè?",
+      "no": "Fint vær, ikke sant?",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«hè» på slutten er nederlandsk «ikke sant». Brukes hele tiden."
+    },
+    {
+      "id": "sm-003",
+      "nl": "Het regent",
+      "no": "Det regner",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-004",
+      "nl": "Wat een weer!",
+      "no": "For et vær!",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-005",
+      "nl": "Wat vind je van Amsterdam?",
+      "no": "Hva synes du om Amsterdam?",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-006",
+      "nl": "Ik vind het mooi",
+      "no": "Jeg synes det er fint",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-007",
+      "nl": "gezellig",
+      "no": "koselig / god stemning",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Lar seg ikke oversette direkte. Dekker hygge, samvær og god stemning på én gang. Nederlendere elsker at utlendinger bruker det.",
+      "hint": "ghe-ZEL-lekh"
+    },
+    {
+      "id": "sm-008",
+      "nl": "Natuurlijk",
+      "no": "Selvfølgelig",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-009",
+      "nl": "Dat klopt",
+      "no": "Det stemmer",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-010",
+      "nl": "Precies",
+      "no": "Nettopp",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-011",
+      "nl": "Helaas",
+      "no": "Dessverre",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-012",
+      "nl": "Jammer",
+      "no": "Synd",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-013",
+      "nl": "Echt waar?",
+      "no": "Er det sant?",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-014",
+      "nl": "het weer",
+      "no": "været",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive",
+      "article": "het"
+    },
+    {
+      "id": "sm-015",
+      "nl": "de zon",
+      "no": "solen",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "sm-016",
+      "nl": "de regen",
+      "no": "regnet",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "sm-017",
+      "nl": "de wind",
+      "no": "vinden",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive",
+      "article": "de"
+    },
+    {
+      "id": "sm-018",
+      "nl": "koud",
+      "no": "kald",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-019",
+      "nl": "warm",
+      "no": "varm",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sm-020",
+      "nl": "druk",
+      "no": "travelt / mye folk",
+      "unit": 4,
+      "scenario": "smaprat",
+      "kind": "word",
+      "mode": "productive",
+      "note": "«Het is druk» = det er mye folk. Svært vanlig."
+    },
+
+    {
+      "id": "ke-001",
+      "nl": "ik",
+      "no": "jeg",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-002",
+      "nl": "jij / je",
+      "no": "du",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "«je» er den ubetonte formen og brukes mest."
+    },
+    {
+      "id": "ke-003",
+      "nl": "u",
+      "no": "De (høflig du)",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Bruk «u» mot fremmede og folk eldre enn deg. Tryggest som turist."
+    },
+    {
+      "id": "ke-004",
+      "nl": "hij",
+      "no": "han",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-005",
+      "nl": "zij / ze",
+      "no": "hun / de",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-006",
+      "nl": "wij / we",
+      "no": "vi",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-007",
+      "nl": "jullie",
+      "no": "dere",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-008",
+      "nl": "ik ben",
+      "no": "jeg er",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-009",
+      "nl": "jij bent",
+      "no": "du er",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-010",
+      "nl": "hij is",
+      "no": "han er",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-011",
+      "nl": "wij zijn",
+      "no": "vi er",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-012",
+      "nl": "ik heb",
+      "no": "jeg har",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-013",
+      "nl": "jij hebt",
+      "no": "du har",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-014",
+      "nl": "hij heeft",
+      "no": "han har",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-015",
+      "nl": "niet",
+      "no": "ikke",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-016",
+      "nl": "geen",
+      "no": "ingen / ikke noe",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Brukes foran ubestemte substantiv: «Ik heb geen tijd»."
+    },
+    {
+      "id": "ke-017",
+      "nl": "en",
+      "no": "og",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-018",
+      "nl": "maar",
+      "no": "men",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-019",
+      "nl": "of",
+      "no": "eller",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-020",
+      "nl": "want",
+      "no": "for (fordi)",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-021",
+      "nl": "omdat",
+      "no": "fordi",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Sender verbet bakerst i setningen."
+    },
+    {
+      "id": "ke-022",
+      "nl": "ook",
+      "no": "også",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-023",
+      "nl": "nog",
+      "no": "ennå / til",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-024",
+      "nl": "heel",
+      "no": "veldig / hel",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-025",
+      "nl": "erg",
+      "no": "veldig",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-026",
+      "nl": "een beetje",
+      "no": "litt",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-027",
+      "nl": "veel",
+      "no": "mye / mange",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-028",
+      "nl": "graag",
+      "no": "gjerne",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-029",
+      "nl": "even",
+      "no": "et lite øyeblikk / bare litt",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Uoversettelig småord som mykner utsagn: «Ik kijk even»."
+    },
+    {
+      "id": "ke-030",
+      "nl": "altijd",
+      "no": "alltid",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-031",
+      "nl": "nooit",
+      "no": "aldri",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-032",
+      "nl": "soms",
+      "no": "noen ganger",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-033",
+      "nl": "vaak",
+      "no": "ofte",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-034",
+      "nl": "goed",
+      "no": "bra / god",
+      "unit": 1,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "hint": "ghoet – skrapelyd + «u»-vokal + hard t"
+    },
+    {
+      "id": "ke-035",
+      "nl": "slecht",
+      "no": "dårlig",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-036",
+      "nl": "groot",
+      "no": "stor",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-037",
+      "nl": "klein",
+      "no": "liten",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-038",
+      "nl": "nieuw",
+      "no": "ny",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-039",
+      "nl": "oud",
+      "no": "gammel",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-040",
+      "nl": "mooi",
+      "no": "pen / vakker",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-041",
+      "nl": "goedkoop",
+      "no": "billig",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Bokstavelig «god-kjøp»."
+    },
+    {
+      "id": "ke-042",
+      "nl": "open",
+      "no": "åpen",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-043",
+      "nl": "dicht",
+      "no": "stengt",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Dagligtalens ord: «De winkel is dicht». På skilt står det «Gesloten»."
+    },
+    {
+      "id": "ke-044",
+      "nl": "aardig",
+      "no": "hyggelig (om folk)",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Ikke «artig». Beskriver en snill person."
+    },
+    {
+      "id": "ke-045",
+      "nl": "slim",
+      "no": "smart",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Falsk venn: betyr ikke «slem»."
+    },
+    {
+      "id": "ke-046",
+      "nl": "eng",
+      "no": "skummelt",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Falsk venn: har ingenting med «eng» å gjøre."
+    },
+    {
+      "id": "ke-047",
+      "nl": "vies",
+      "no": "ekkelt / skittent",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-048",
+      "nl": "moe",
+      "no": "trøtt",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-049",
+      "nl": "klaar",
+      "no": "ferdig / klar",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "ke-050",
+      "nl": "samen",
+      "no": "sammen",
+      "unit": 2,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+
+    {
+      "id": "sp-001",
+      "nl": "wie",
+      "no": "hvem",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive",
+      "note": "Falsk venn for tyskkyndige: tysk «wie» betyr hvordan."
+    },
+    {
+      "id": "sp-002",
+      "nl": "wat",
+      "no": "hva",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-003",
+      "nl": "waar",
+      "no": "hvor",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-004",
+      "nl": "wanneer",
+      "no": "når",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-005",
+      "nl": "waarom",
+      "no": "hvorfor",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-006",
+      "nl": "hoe",
+      "no": "hvordan",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-007",
+      "nl": "hoeveel",
+      "no": "hvor mye / hvor mange",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-008",
+      "nl": "welke",
+      "no": "hvilken",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "sp-009",
+      "nl": "hoe laat",
+      "no": "når (hvilket klokkeslett)",
+      "unit": 3,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+
+    {
+      "id": "vb-001",
+      "nl": "gaan",
+      "no": "å gå / å dra",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-002",
+      "nl": "komen",
+      "no": "å komme",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-003",
+      "nl": "doen",
+      "no": "å gjøre",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-004",
+      "nl": "willen",
+      "no": "å ville",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-005",
+      "nl": "kunnen",
+      "no": "å kunne",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-006",
+      "nl": "moeten",
+      "no": "å måtte",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-007",
+      "nl": "mogen",
+      "no": "å få lov til",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-008",
+      "nl": "weten",
+      "no": "å vite",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-009",
+      "nl": "zeggen",
+      "no": "å si",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-010",
+      "nl": "zien",
+      "no": "å se",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-011",
+      "nl": "eten",
+      "no": "å spise",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-012",
+      "nl": "drinken",
+      "no": "å drikke",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-013",
+      "nl": "betalen",
+      "no": "å betale",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-014",
+      "nl": "wonen",
+      "no": "å bo",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-015",
+      "nl": "werken",
+      "no": "å jobbe",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-016",
+      "nl": "spreken",
+      "no": "å snakke",
+      "unit": 4,
+      "scenario": "kjerneord",
+      "kind": "word",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-017",
+      "nl": "Ik heb gegeten",
+      "no": "Jeg har spist",
+      "unit": 5,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Perfektum. Nederlandsk bruker denne formen om fortid langt oftere enn norsk."
+    },
+    {
+      "id": "vb-018",
+      "nl": "Ik ben geweest",
+      "no": "Jeg har vært",
+      "unit": 5,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Bevegelses- og tilstandsverb tar «zijn», ikke «hebben»."
+    },
+    {
+      "id": "vb-019",
+      "nl": "Ik heb het gezien",
+      "no": "Jeg har sett det",
+      "unit": 5,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "vb-020",
+      "nl": "Ik ben naar Amsterdam geweest",
+      "no": "Jeg har vært i Amsterdam",
+      "unit": 5,
+      "scenario": "kjerneord",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "Perfektum-partisippet står helt sist. Legg merke til rekkefølgen."
+    },
+
+    {
+      "id": "sk-001",
+      "nl": "Uitgang",
+      "no": "Utgang",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-002",
+      "nl": "Ingang",
+      "no": "Inngang",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-003",
+      "nl": "Nooduitgang",
+      "no": "Nødutgang",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-004",
+      "nl": "Duwen",
+      "no": "Skyv",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-005",
+      "nl": "Trekken",
+      "no": "Trekk",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-006",
+      "nl": "Geopend",
+      "no": "Åpent",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-007",
+      "nl": "Gesloten",
+      "no": "Stengt",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-008",
+      "nl": "Kassa",
+      "no": "Kasse",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-009",
+      "nl": "Korting",
+      "no": "Rabatt",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-010",
+      "nl": "Aanbieding",
+      "no": "Tilbud",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-011",
+      "nl": "Uitverkocht",
+      "no": "Utsolgt",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-012",
+      "nl": "Let op",
+      "no": "Merk / vær oppmerksom",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-013",
+      "nl": "Pas op",
+      "no": "Se opp / fare",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-014",
+      "nl": "Verboden toegang",
+      "no": "Adgang forbudt",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-015",
+      "nl": "Fietspad",
+      "no": "Sykkelsti",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive",
+      "note": "Ikke gå her. Nederlandske syklister bremser ikke."
+    },
+    {
+      "id": "sk-016",
+      "nl": "Storing",
+      "no": "Driftsfeil",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-017",
+      "nl": "Buiten dienst",
+      "no": "Ute av drift",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-018",
+      "nl": "Vertrek",
+      "no": "Avgang",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-019",
+      "nl": "Aankomst",
+      "no": "Ankomst",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-020",
+      "nl": "Vertraging",
+      "no": "Forsinkelse",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-021",
+      "nl": "Heren",
+      "no": "Herrer",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-022",
+      "nl": "Dames",
+      "no": "Damer",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-023",
+      "nl": "Bezet",
+      "no": "Opptatt",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-024",
+      "nl": "Vrij",
+      "no": "Ledig",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-025",
+      "nl": "Omleiding",
+      "no": "Omkjøring",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-026",
+      "nl": "Werk in uitvoering",
+      "no": "Veiarbeid",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-027",
+      "nl": "Uitrit vrijhouden",
+      "no": "Hold utkjørselen fri",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-028",
+      "nl": "Zelfscan",
+      "no": "Selvbetjent kasse",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-029",
+      "nl": "Trap",
+      "no": "Trapp",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+    {
+      "id": "sk-030",
+      "nl": "Lift",
+      "no": "Heis",
+      "unit": 4,
+      "scenario": "skilt",
+      "kind": "sign",
+      "mode": "receptive"
+    },
+
+    {
+      "id": "sl-001",
+      "nl": "Goede reis!",
+      "no": "God reise!",
+      "unit": 5,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-002",
+      "nl": "Tot de volgende keer",
+      "no": "Til neste gang",
+      "unit": 5,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-003",
+      "nl": "Het was leuk je te ontmoeten",
+      "no": "Det var hyggelig å møte deg",
+      "unit": 5,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-004",
+      "nl": "Bedankt voor alles",
+      "no": "Takk for alt",
+      "unit": 5,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-005",
+      "nl": "Mag ik hier zitten?",
+      "no": "Kan jeg sitte her?",
+      "unit": 5,
+      "scenario": "hoflighet",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-006",
+      "nl": "Waar kan ik pinnen?",
+      "no": "Hvor kan jeg ta ut penger?",
+      "unit": 5,
+      "scenario": "handel",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«Pinnen» dekker både kortbetaling og minibankuttak."
+    },
+    {
+      "id": "sl-007",
+      "nl": "Ik heb hulp nodig",
+      "no": "Jeg trenger hjelp",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-008",
+      "nl": "Bel de politie",
+      "no": "Ring politiet",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive",
+      "note": "«bellen» = å ringe. Nødnummer i Nederland er 112."
+    },
+    {
+      "id": "sl-009",
+      "nl": "Ik voel me niet goed",
+      "no": "Jeg føler meg ikke bra",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    },
+    {
+      "id": "sl-010",
+      "nl": "Waar is de dichtstbijzijnde apotheek?",
+      "no": "Hvor er nærmeste apotek?",
+      "unit": 5,
+      "scenario": "redning",
+      "kind": "phrase",
+      "mode": "productive"
+    }
+  ]
+}

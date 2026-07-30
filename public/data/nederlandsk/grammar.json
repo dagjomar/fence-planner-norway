@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "note": "Åtte mønstre, ikke et pensum. Utvalget er gjort etter hvor mye setningsproduksjon hvert mønster låser opp per minutt brukt, og etter hvor norsken din bommer.",
+  "patterns": [
+    {
+      "id": 1,
+      "unit": 1,
+      "title": "Verbet står på plass 2",
+      "rule": "I hovedsetninger kommer det bøyde verbet alltid som andre ledd. Starter setningen med noe annet enn subjektet, bytter subjekt og verb plass.",
+      "norwegianBridge": "Identisk med norsk. Du kan dette allerede – du trenger bare å stole på det.",
+      "examples": [
+        { "nl": "Ik ga morgen naar Amsterdam.", "no": "Jeg drar i morgen til Amsterdam." },
+        { "nl": "Morgen ga ik naar Amsterdam.", "no": "I morgen drar jeg til Amsterdam." },
+        { "nl": "Vandaag werk ik niet.", "no": "I dag jobber jeg ikke." }
+      ],
+      "pitfall": null
+    },
+    {
+      "id": 2,
+      "unit": 2,
+      "title": "«Mag ik ...?» og «Ik wil graag ...»",
+      "rule": "To faste rammer som dekker nesten all bestilling. Modalverbet bøyes, hovedverbet står i infinitiv helt til slutt – eller utelates helt når det er innlysende.",
+      "norwegianBridge": "«Mag ik» ≈ «Kan jeg få», «Ik wil graag» ≈ «Jeg vil gjerne ha».",
+      "examples": [
+        { "nl": "Mag ik een koffie, alstublieft?", "no": "Kan jeg få en kaffe, takk?" },
+        { "nl": "Ik wil graag de rekening.", "no": "Jeg vil gjerne ha regningen." },
+        { "nl": "Ik wil graag een tafel reserveren.", "no": "Jeg vil gjerne reservere et bord." }
+      ],
+      "pitfall": "«Mag ik» er mykere og mer høflig enn «Ik wil». Bruk «Mag ik» mot fremmede."
+    },
+    {
+      "id": 3,
+      "unit": 2,
+      "title": "Diminutiv med -je",
+      "rule": "Legg -je (eller -tje, -pje, -kje avhengig av lyden foran) på substantivet. Alle diminutiver er het-ord, uansett hva grunnordet er.",
+      "norwegianBridge": "Norsk har ikke noen tilsvarende produktiv endelse. Nærmeste følelse er «en liten kaffe» eller «en kaffe, bare», men brukt langt oftere.",
+      "examples": [
+        { "nl": "een biertje", "no": "en øl (mykt formulert)" },
+        { "nl": "een koffietje", "no": "en kaffe" },
+        { "nl": "een momentje", "no": "et lite øyeblikk" },
+        { "nl": "een tasje", "no": "en pose" }
+      ],
+      "pitfall": "Dette er også nødløsningen din for de/het: er du usikker på artikkelen, lag diminutiv, så er svaret alltid «het»."
+    },
+    {
+      "id": 4,
+      "unit": 3,
+      "title": "Spørreord",
+      "rule": "wie, wat, waar, wanneer, waarom, hoe, hoeveel, welke. Spørreordet står først, deretter verbet, deretter subjektet.",
+      "norwegianBridge": "Samme struktur som norsk: «Waar is het station?» = «Hvor er stasjonen?»",
+      "examples": [
+        { "nl": "Waar is het toilet?", "no": "Hvor er toalettet?" },
+        { "nl": "Hoeveel kost het?", "no": "Hvor mye koster det?" },
+        { "nl": "Hoe laat vertrekt de trein?", "no": "Når går toget?" }
+      ],
+      "pitfall": "«wie» betyr hvem, ikke hvordan. Kan du litt tysk, går du i denne fella minst én gang."
+    },
+    {
+      "id": 5,
+      "unit": 3,
+      "title": "niet mot geen",
+      "rule": "Bruk «geen» når du nekter et ubestemt substantiv – der norsk ville hatt «en/et» eller ingen artikkel. Bruk «niet» i alle andre tilfeller.",
+      "norwegianBridge": "Norsk klarer seg med «ikke» alene, så dette skillet må læres bevisst. Det finnes ingen snarvei fra norsk.",
+      "examples": [
+        { "nl": "Ik heb geen tijd.", "no": "Jeg har ikke tid." },
+        { "nl": "Ik eet geen vlees.", "no": "Jeg spiser ikke kjøtt." },
+        { "nl": "Ik weet het niet.", "no": "Jeg vet det ikke." },
+        { "nl": "Het is niet duur.", "no": "Det er ikke dyrt." }
+      ],
+      "pitfall": "«Ik heb niet tijd» er feil. Er substantivet ubestemt, skal det være «geen»."
+    },
+    {
+      "id": 6,
+      "unit": 4,
+      "title": "Presens",
+      "rule": "Stamme for «ik». Stamme + t for «jij», «u», «hij», «zij». Infinitiv for «wij», «jullie», «zij» (flertall). Ved inversjon faller -t bort etter «jij».",
+      "norwegianBridge": "Her er norsk enklere – norsk bøyer ikke i person i det hele tatt. Du må legge til en bøyning du ikke er vant til.",
+      "examples": [
+        { "nl": "ik werk", "no": "jeg jobber" },
+        { "nl": "jij werkt", "no": "du jobber" },
+        { "nl": "werk jij?", "no": "jobber du?" },
+        { "nl": "wij werken", "no": "vi jobber" }
+      ],
+      "pitfall": "«Werkt jij?» er feil. Kommer «jij» etter verbet, forsvinner t-en."
+    },
+    {
+      "id": 7,
+      "unit": 4,
+      "title": "Leddsetninger sender verbet bakerst",
+      "rule": "Etter «dat», «omdat», «als», «of», «wanneer» og liknende flytter det bøyde verbet helt til slutten av leddsetningen.",
+      "norwegianBridge": "Dette er den største strukturforskjellen fra norsk. Norsk lar verbet stå: «Jeg vet at du snakker nederlandsk.» Nederlandsk gjør som tysk.",
+      "examples": [
+        { "nl": "Ik weet dat je Nederlands spreekt.", "no": "Jeg vet at du snakker nederlandsk." },
+        { "nl": "Ik kom niet omdat ik moe ben.", "no": "Jeg kommer ikke fordi jeg er trøtt." },
+        { "nl": "Weet u of de trein op tijd is?", "no": "Vet du om toget er i rute?" }
+      ],
+      "pitfall": "Forvent å bomme på denne i flere uker. Den lar seg ikke gjette fram fra norsk – den må øves aktivt."
+    },
+    {
+      "id": 8,
+      "unit": 5,
+      "title": "Perfektum",
+      "rule": "hebben eller zijn + perfektum partisipp, som står helt sist. Partisippet dannes som regel ge- + stamme + -t/-d. Bevegelses- og tilstandsendringsverb tar «zijn».",
+      "norwegianBridge": "Formen finnes på norsk, men nederlandsk bruker den der norsk oftere bruker preteritum. «Ik heb gegeten» dekker både «jeg spiste» og «jeg har spist».",
+      "examples": [
+        { "nl": "Ik heb gegeten.", "no": "Jeg har spist / jeg spiste." },
+        { "nl": "Ik ben naar Amsterdam geweest.", "no": "Jeg har vært i Amsterdam." },
+        { "nl": "Heb je het gezien?", "no": "Har du sett det?" }
+      ],
+      "pitfall": "Partisippet skal helt til slutt, etter alle andre ledd: «Ik heb gisteren in de stad gegeten.»"
+    }
+  ]
+}

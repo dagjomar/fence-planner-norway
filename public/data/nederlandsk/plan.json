@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "goal": "Sterk turist-nederlandsk: ca. 300 ord og vendinger produktivt, ca. 600 receptivt, og åtte hverdagsscenarioer uten å måtte bytte til engelsk.",
+  "dailyRoutine": [
+    {
+      "id": "kort",
+      "label": "Kort",
+      "minutes": 14,
+      "required": true,
+      "where": "Appen → Øv",
+      "detail": "Alle forfalte kort pluss dagens nye. Si hvert svar høyt før du snur kortet."
+    },
+    {
+      "id": "uttale",
+      "label": "Uttale",
+      "minutes": 5,
+      "required": true,
+      "where": "Appen → Uttale",
+      "detail": "Dagens lyd. Lytt, gjenta høyt, ta opp deg selv og sammenlign."
+    },
+    {
+      "id": "lytting",
+      "label": "Lytting og shadowing",
+      "minutes": 9,
+      "required": false,
+      "where": "Podkast eller YouTube",
+      "detail": "Een Beetje Nederlands eller Bart de Pau. Gjenta annenhver setning høyt i samme tempo."
+    },
+    {
+      "id": "rollespill",
+      "label": "Rollespill",
+      "minutes": 9,
+      "required": false,
+      "where": "Cursor eller Claude → /nederlandsk-tutor",
+      "detail": "Dagens scenario, høyt. Be tutoren rette deg til slutt, ikke underveis."
+    }
+  ],
+  "weeks": [
+    {
+      "unit": 1,
+      "title": "Lyd og overlevelse",
+      "goal": "Hilse, takke, unnskylde og be om engelsk – med uttale som ikke stopper samtalen.",
+      "why": "Uttalefeil du etablerer nå, sitter fast senere. Dette er også der norsken din hjelper deg minst, så timene gir mest avkastning her.",
+      "sounds": ["g", "sch", "eindklank"],
+      "scenarios": ["hilsen", "hoflighet", "redning", "tall", "kjerneord"],
+      "milestone": "Si «Goedemorgen, dank u wel» med hard g, uten å nøle.",
+      "tasks": [
+        { "id": "u1-t1", "label": "Kjør kortøkt hver dag denne uken" },
+        { "id": "u1-t2", "label": "Drill den harde g-en i 5 minutter daglig" },
+        { "id": "u1-t3", "label": "Lær tallene 0–20 til de sitter uten å telle" },
+        { "id": "u1-t4", "label": "Rollespill: hils og ta avskjed, 3 varianter" },
+        { "id": "u1-t5", "label": "Grammatikkmønster 1: verbet på plass 2" }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Kafé, restaurant og butikk",
+      "goal": "Bestille, spørre om pris og betale uten å bytte til engelsk.",
+      "why": "Dette er scenarioene du garantert havner i, og de er formelspråk – hele setninger å hente fram, ikke ord å sette sammen under press.",
+      "sounds": ["ui"],
+      "scenarios": ["bestilling", "handel", "tall"],
+      "milestone": "Gjennomfør en full kafébestilling i rollespill uten notater.",
+      "tasks": [
+        { "id": "u2-t1", "label": "Drill ui-lyden daglig – språkets vanskeligste" },
+        { "id": "u2-t2", "label": "Lær tallene 20–1000, spesielt «tachtig»" },
+        { "id": "u2-t3", "label": "Grammatikkmønster 2: «Mag ik ...?» og «Ik wil graag ...»" },
+        { "id": "u2-t4", "label": "Grammatikkmønster 3: diminutiv -je" },
+        { "id": "u2-t5", "label": "Rollespill: bestill, be om regningen, betal" },
+        {
+          "id": "u2-t6",
+          "label": "Sjekk at bankkortet ditt fungerer i Nederland (Maestro/V-Pay, ikke bare kredittkort)"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Reise og veibeskrivelse",
+      "goal": "Kjøpe billett, finne fram og forstå kunngjøringer på stasjonen.",
+      "why": "Her er du avhengig av å forstå svaret, ikke bare stille spørsmålet. Derfor vekt på receptive kort denne uken.",
+      "sounds": ["ij"],
+      "scenarios": ["vei", "reise", "tid"],
+      "milestone": "Kjøp en togbillett i rollespill og forstå svaret om spor og avgangstid.",
+      "tasks": [
+        { "id": "u3-t1", "label": "Drill ij/ei – ikke uttal dem som norsk «ei»" },
+        { "id": "u3-t2", "label": "Lær klokkeslett – «half drie» fungerer som norsk «halv tre»" },
+        { "id": "u3-t3", "label": "Grammatikkmønster 4: spørreordene" },
+        { "id": "u3-t4", "label": "Grammatikkmønster 5: niet vs. geen" },
+        { "id": "u3-t5", "label": "Rollespill: billettluke og veibeskrivelse" },
+        { "id": "u3-t6", "label": "Book første iTalki-time" }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Småprat og forståelse",
+      "goal": "Si noe om deg selv og holde en kort samtale i gang.",
+      "why": "Nå har du nok byggeklosser til å produsere egne setninger. Denne uken innfører den ene strukturen som faktisk avviker fra norsk.",
+      "sounds": ["g", "ui", "ij"],
+      "scenarios": ["presentasjon", "smaprat", "skilt"],
+      "milestone": "To minutters sammenhengende småprat om deg selv.",
+      "tasks": [
+        { "id": "u4-t1", "label": "Repeter alle tre vanskelige lydene i sammenhengende tale" },
+        { "id": "u4-t2", "label": "Grammatikkmønster 6: presens" },
+        { "id": "u4-t3", "label": "Grammatikkmønster 7: verbet bakerst i leddsetninger" },
+        { "id": "u4-t4", "label": "Lær skiltene receptivt – du skal aldri produsere dem" },
+        { "id": "u4-t5", "label": "Rollespill: presenter deg selv og småprat om vær og planer" },
+        { "id": "u4-t6", "label": "iTalki-time nummer to" }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Sprint og redningsfraser",
+      "goal": "Alt sitter under press, og du har en plan for når det ikke gjør det.",
+      "why": "Ingen nye temaer. Denne uken finnes for at kunnskapen skal være tilgjengelig når du er sliten, i et støyende lokale, og noen svarer fortere enn du forventet.",
+      "sounds": ["g", "ui", "ij", "sch", "eindklank"],
+      "scenarios": ["redning", "hoflighet", "kjerneord"],
+      "milestone": "Kjør alle åtte scenarioene på rad uten notater.",
+      "tasks": [
+        { "id": "u5-t1", "label": "Grammatikkmønster 8: perfektum" },
+        { "id": "u5-t2", "label": "Pugg redningsfrasene til de kommer uten tenkepause" },
+        { "id": "u5-t3", "label": "Kjør alle åtte scenarioene i rollespill" },
+        { "id": "u5-t4", "label": "iTalki-time nummer tre" },
+        { "id": "u5-t5", "label": "Siste 3 dager: ingen nye kort, kun repetisjon" },
+        { "id": "u5-t6", "label": "Eksporter fremgangen som sikkerhetskopi før avreise" }
+      ]
+    }
+  ],
+  "scenarioLabels": {
+    "hilsen": "Hilse og ta avskjed",
+    "hoflighet": "Høflighet",
+    "bestilling": "Kafé og restaurant",
+    "handel": "Handle og betale",
+    "vei": "Spørre om vei",
+    "reise": "Tog og transport",
+    "presentasjon": "Presentere deg selv",
+    "smaprat": "Småprat",
+    "redning": "Be om hjelp",
+    "tall": "Tall",
+    "tid": "Klokke og dager",
+    "skilt": "Skilt og oppslag",
+    "kjerneord": "Kjerneord"
+  }
+}
