@@ -315,7 +315,7 @@
     { "id": "ke-040", "nl": "mooi", "no": "pen / vakker", "unit": 2, "scenario": "kjerneord", "kind": "word", "mode": "productive" },
     { "id": "ke-041", "nl": "goedkoop", "no": "billig", "unit": 2, "scenario": "kjerneord", "kind": "word", "mode": "productive", "note": "Bokstavelig «god-kjøp»." },
     { "id": "ke-042", "nl": "open", "no": "åpen", "unit": 2, "scenario": "kjerneord", "kind": "word", "mode": "productive" },
-    { "id": "ke-043", "nl": "gesloten", "no": "stengt", "unit": 2, "scenario": "kjerneord", "kind": "word", "mode": "productive" },
+    { "id": "ke-043", "nl": "dicht", "no": "stengt", "unit": 2, "scenario": "kjerneord", "kind": "word", "mode": "productive", "note": "Dagligtalens ord: «De winkel is dicht». På skilt står det «Gesloten»." },
     { "id": "ke-044", "nl": "aardig", "no": "hyggelig (om folk)", "unit": 4, "scenario": "kjerneord", "kind": "word", "mode": "productive", "note": "Ikke «artig». Beskriver en snill person." },
     { "id": "ke-045", "nl": "slim", "no": "smart", "unit": 4, "scenario": "kjerneord", "kind": "word", "mode": "productive", "note": "Falsk venn: betyr ikke «slem»." },
     { "id": "ke-046", "nl": "eng", "no": "skummelt", "unit": 4, "scenario": "kjerneord", "kind": "word", "mode": "productive", "note": "Falsk venn: har ingenting med «eng» å gjøre." },

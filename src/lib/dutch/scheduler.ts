@@ -92,11 +92,7 @@ export function maxIntervalDays(now: Date, departureDate?: string | null): numbe
   return Math.max(1, daysLeft - 1);
 }
 
-export function review(
-  state: CardState,
-  grade: Grade,
-  options: ScheduleOptions = {},
-): CardState {
+export function review(state: CardState, grade: Grade, options: ScheduleOptions = {}): CardState {
   const now = options.now ?? new Date();
   const cap = maxIntervalDays(now, options.departureDate);
   const next: CardState = { ...state, lastReviewed: now.toISOString() };
@@ -108,10 +104,7 @@ export function review(
       next.stage = "relearning";
       next.step = 0;
       next.lapses = state.lapses + 1;
-      next.intervalDays = clampInterval(
-        Math.round(state.intervalDays * LAPSE_MULTIPLIER),
-        cap,
-      );
+      next.intervalDays = clampInterval(Math.round(state.intervalDays * LAPSE_MULTIPLIER), cap);
       next.due = addMinutes(now, RELEARNING_STEPS_MINUTES[0]);
       return next;
     }
@@ -227,8 +220,7 @@ export function buildQueue(input: QueueInput): string[] {
 
 function grownInterval(state: CardState, grade: Grade, ease: number): number {
   const base = Math.max(1, state.intervalDays);
-  const grown =
-    grade === "hard" ? base * 1.2 : grade === "easy" ? base * ease * 1.3 : base * ease;
+  const grown = grade === "hard" ? base * 1.2 : grade === "easy" ? base * ease * 1.3 : base * ease;
   // Et intervall skal alltid vokse etter en vellykket repetisjon, ellers kan
   // avrunding låse et kort på samme intervall for alltid.
   return Math.max(base + 1, Math.round(grown));
@@ -254,11 +246,7 @@ function startOfDayUtc(value: Date | string): number {
   if (typeof value === "string") {
     // Rene datostrenger (YYYY-MM-DD) tolkes allerede som UTC-midnatt.
     const parsed = new Date(value.length === 10 ? `${value}T00:00:00Z` : value);
-    return Date.UTC(
-      parsed.getUTCFullYear(),
-      parsed.getUTCMonth(),
-      parsed.getUTCDate(),
-    );
+    return Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate());
   }
   return Date.UTC(value.getFullYear(), value.getMonth(), value.getDate());
 }

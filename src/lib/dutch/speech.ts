@@ -13,9 +13,7 @@ export function isSpeechSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-export function findDutchVoice(
-  voices: SpeechSynthesisVoice[],
-): SpeechSynthesisVoice | null {
+export function findDutchVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
   const dutch = voices.filter((voice) => voice.lang.toLowerCase().startsWith("nl"));
   if (dutch.length === 0) return null;
   // Foretrekk nl-NL framfor nl-BE, og lokale stemmer framfor nettverksstemmer

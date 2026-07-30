@@ -253,10 +253,7 @@ describe("importProgress", () => {
   });
 
   it("fyller ut manglende felter i en ufullstendig fil", () => {
-    const result = importProgress(
-      JSON.stringify({ departureDate: "2026-09-05", cards: {} }),
-      NOW,
-    );
+    const result = importProgress(JSON.stringify({ departureDate: "2026-09-05", cards: {} }), NOW);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.state.departureDate).toBe("2026-09-05");

@@ -61,10 +61,7 @@ export function isoDate(date: Date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
-export function createProgressState(
-  departureDate: string,
-  now: Date = new Date(),
-): ProgressState {
+export function createProgressState(departureDate: string, now: Date = new Date()): ProgressState {
   return {
     version: 1,
     startDate: isoDate(now),
@@ -113,10 +110,7 @@ export function readiness(counts: BucketCounts): number {
  * En dag du ennå ikke har rukket å øve bryter ikke streaken – den brytes først
  * når en hel dag har passert ubrukt.
  */
-export function computeStreak(
-  days: Record<string, DayLog>,
-  today: Date = new Date(),
-): number {
+export function computeStreak(days: Record<string, DayLog>, today: Date = new Date()): number {
   let streak = 0;
   const cursor = new Date(today);
 
@@ -132,10 +126,7 @@ export function computeStreak(
   return streak;
 }
 
-export function daysUntilDeparture(
-  departureDate: string,
-  now: Date = new Date(),
-): number {
+export function daysUntilDeparture(departureDate: string, now: Date = new Date()): number {
   return daysBetween(now, departureDate);
 }
 
@@ -143,11 +134,7 @@ export function daysUntilDeparture(
  * Hvilken ukesmodul du er i, avledet av starttidspunktet. Klemmes til 1–5 slik
  * at planen fortsatt gir mening om du starter sent eller henger etter.
  */
-export function currentUnit(
-  startDate: string,
-  now: Date = new Date(),
-  totalUnits = 5,
-): number {
+export function currentUnit(startDate: string, now: Date = new Date(), totalUnits = 5): number {
   const elapsed = daysBetween(startDate, now);
   return Math.min(totalUnits, Math.max(1, Math.floor(elapsed / 7) + 1));
 }
@@ -159,10 +146,7 @@ export function currentUnit(
  * for første gang to dager før avreise rekker ikke å feste seg, og stjeler tid
  * fra repetisjon av det du faktisk kan.
  */
-export function newCardAllowance(
-  state: ProgressState,
-  now: Date = new Date(),
-): number {
+export function newCardAllowance(state: ProgressState, now: Date = new Date()): number {
   const left = daysUntilDeparture(state.departureDate, now);
   if (left >= 0 && left <= 3) return 0;
   const today = state.days[isoDate(now)];

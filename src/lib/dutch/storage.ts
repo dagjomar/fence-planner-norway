@@ -77,10 +77,7 @@ export function importProgress(
  * Fyller ut manglende felter fra en eldre eller delvis fil, slik at en
  * ufullstendig lagring degraderer til standardverdier i stedet for å krasje.
  */
-function normalise(
-  candidate: Partial<ProgressState>,
-  fallback: ProgressState,
-): ProgressState {
+function normalise(candidate: Partial<ProgressState>, fallback: ProgressState): ProgressState {
   return {
     version: 1,
     startDate: candidate.startDate ?? fallback.startDate,

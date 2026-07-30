@@ -1,0 +1,49 @@
+---
+description: Konvensjoner for enhetstester i dette repoet (Vitest)
+globs: src/tests/**/*.test.ts,src/lib/**/*.ts
+alwaysApply: false
+---
+
+# Testkonvensjoner
+
+## Oppsett
+
+- Testrammeverk er **Vitest**, konfigurert via `vite.config.ts`. Det finnes ingen
+  egen `vitest.config.ts`.
+- Alle tester ligger i `src/tests/` og heter `<modul>.test.ts`.
+- Kjør hele suiten med `bunx vitest run`, én fil med
+  `bunx vitest run src/tests/<fil>.test.ts`.
+- Importer alltid kildekode via `@/`-aliaset, aldri med relative stier opp fra
+  testmappen.
+
+## Hva som skal testes
+
+- **Prioriter ren logikk.** `src/lib/` er der forretningsreglene bor, og de kan
+  testes uten DOM. Legg logikk som er verdt å teste dit, i stedet for å teste den
+  gjennom en komponent.
+- Tester skal være **deterministiske**. Funksjoner som avhenger av tid skal ta
+  `now` som parameter med `new Date()` som standardverdi, slik at testen kan
+  sende inn et fast tidspunkt. Ikke bruk `vi.useFakeTimers()` når et argument
+  holder.
+- Test **grensetilfellene som faktisk kan oppstå**: tomme samlinger, verdier som
+  klemmes til et intervall, datoer som har passert, ugyldig inndata fra fil eller
+  nettverk.
+- Ikke test at et bibliotek gjør jobben sin. Test din egen bruk av det.
+
+## Stil
+
+- Grupper med `describe` per funksjon eller sammenhengende oppførsel.
+- Testnavn beskriver **oppførselen, ikke implementasjonen**: «kapper intervaller
+  som ville strukket seg forbi avreise», ikke «kaller clampInterval».
+- Skriv testnavn på samme språk som modulen ellers bruker. Kartmodulen er
+  engelsk, nederlandskmodulen er norsk – ikke bland innenfor én fil.
+- Bruk små hjelpefunksjoner (`mk`, `card`, `days`) i toppen av filen for å bygge
+  testdata, slik at hver test viser bare det som er relevant for den.
+- Én påstand per oppførsel er idealet, men flere `expect` i samme test er greit
+  når de beskriver samme oppførsel.
+
+## Når en test feiler
+
+Sjekk hva som faktisk er galt før du endrer noe. Er forventningen feil, rett
+forventningen og legg igjen en kort kommentar om hvorfor tallet er som det er.
+Er koden feil, rett koden. Ikke juster en forventning bare for å få grønt.
