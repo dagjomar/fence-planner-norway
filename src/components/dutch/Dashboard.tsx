@@ -175,14 +175,14 @@ export function Dashboard({
                     {block.minutes} min
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-slate-900">
-                      {block.label}
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-900">
+                      <span>{block.label}</span>
                       {block.required ? (
-                        <Badge variant="secondary" className="ml-2 bg-slate-900 text-white">
+                        <Badge variant="secondary" className="bg-slate-900 text-white">
                           Ufravikelig
                         </Badge>
                       ) : null}
-                    </p>
+                    </div>
                     <p className="text-xs text-slate-500">{block.detail}</p>
                   </div>
                 </li>
@@ -213,7 +213,7 @@ export function Dashboard({
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-3">
             <CardTitle>Siste to uker</CardTitle>
@@ -254,7 +254,7 @@ export function Dashboard({
           <CardHeader className="pb-3">
             <CardTitle>Beredskap per situasjon</CardTitle>
             <CardDescription>
-              Målet er de åtte situasjonene du faktisk havner i, ikke et CEFR-nivå.
+              Målet er situasjonene du faktisk havner i, ikke et CEFR-nivå.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
